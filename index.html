@@ -957,6 +957,13 @@ body { font-family: var(--font-body); background: var(--bg); color: var(--text);
 .list-del { background: none; border: none; color: #B9B2A5; font-size: 15px; padding: 6px; cursor: pointer; flex-shrink: 0; }
 .zyft-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 32px); margin: 6px 16px 4px; padding: 13px; border-radius: 12px; border: 1.5px solid var(--primary-dark); background: white; color: var(--primary-dark); font-family: var(--font-body); font-size: 15px; font-weight: 600; cursor: pointer; }
 .zyft-btn:active { background: var(--primary-faint); }
+.cycle-card { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+.cycle-top { display: flex; align-items: baseline; gap: 6px; }
+.cycle-days { font-family: var(--font-tech); font-size: 26px; font-weight: 700; color: var(--text); }
+.cycle-label { font-size: 15px; color: var(--text); }
+.cycle-track { height: 12px; background: #EEECE7; border-radius: 100px; overflow: hidden; margin: 10px 0 8px; }
+.cycle-fill { height: 100%; background: var(--primary-dark); border-radius: 100px; }
+.cycle-foot { font-size: 12px; color: var(--text-soft); line-height: 1.45; }
 .list-hint { font-size: 12px; color: var(--text-soft); text-align: center; padding: 6px 24px; font-style: italic; }
 .list-clear { display: block; width: calc(100% - 32px); margin: 8px 16px 0; padding: 13px; border-radius: 12px; border: 1px dashed var(--state-completed-text); background: var(--state-completed-bg); color: var(--state-completed-text); font-weight: 600; font-size: 14px; cursor: pointer; }
 .list-clear-confirm { margin: 8px 16px 0; padding: 12px; border-radius: 12px; background: white; border: 1px solid var(--border); font-size: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -2432,7 +2439,7 @@ function TaskDetailScreen({ task, onBack }) {
 // (tachar en vivo entre teléfonos) y la casa (el ticket alimenta precios y
 // gastos). Los precios de HOY los da Zyft; esta app cuida lo que hay en casa.
 // ═══════════════════════════════════════════════════════════════════════════
-const APP_VERSION = 'Mi Carrito v2.4 — Escáner más rápido';
+const APP_VERSION = 'Mi Carrito v2.5 — Días para el balance';
 
 function normName(s) {
   return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -2600,6 +2607,34 @@ const LIST_SOURCE = {
 };
 
 // ─── Barra de presupuesto ─────────────────────────────────────────────────
+// ─── Cuenta regresiva de la quincena ───────────────────────────────────────
+// La quincena arranca el SÁBADO (día del balance en el Excel). El cobro cae el
+// viernes por la tarde, pero el balance se hace el sábado con todo lo que entró.
+function _localDate(iso) { const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d); }
+function CycleBar({ budget }) {
+  const line = (budget || []).find(b => b.anchored && b.start_date && b.end_date &&
+    (_localDate(b.end_date) - _localDate(b.start_date)) / 86400000 <= 20);
+  if (!line) return null;
+  const start = _localDate(line.start_date), end = _localDate(line.end_date);
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const total = Math.round((end - start) / 86400000);
+  const left = Math.max(0, Math.round((end - today) / 86400000));
+  const pct = Math.min(100, Math.max(0, ((total - left) / total) * 100));
+  const payday = new Date(end); payday.setDate(payday.getDate() - 1);
+  const fmt = (d) => d.toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' });
+  return (
+    <div className="cycle-card">
+      <div className="cycle-top">
+        {left === 0
+          ? <span className="cycle-label"><strong>Hoy</strong> toca el balance</span>
+          : <><span className="cycle-days">{left}</span><span className="cycle-label">{left === 1 ? 'día para el balance' : 'días para el balance'}</span></>}
+      </div>
+      <div className="cycle-track"><div className="cycle-fill" style={{ width: pct + '%' }}></div></div>
+      <div className="cycle-foot">Próximo balance: <strong>{fmt(end)}</strong> · el cobro entra el {fmt(payday)} en la tarde</div>
+    </div>
+  );
+}
+
 function BudgetBar({ line, extra = 0, compact = false }) {
   if (!line) return null;
   const spent = Number(line.spent || 0);
@@ -3079,6 +3114,7 @@ function GastosTab({ householdId, budget, onReloadBudget, onToast }) {
     <>
       <TicketUpload householdId={householdId} onToast={onToast} />
       <div style={{ padding: '14px 16px 0' }}>
+        <CycleBar budget={budget} />
         {budget.length === 0 && <div className="empty">Sin partidas configuradas.</div>}
         {budget.map(b => <BudgetBar key={b.id} line={b} />)}
       </div>
