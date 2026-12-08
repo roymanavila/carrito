@@ -368,7 +368,7 @@ body { font-family: var(--font-body); background: var(--bg); color: var(--text);
 .scan-preview-brand { font-weight: 600; font-size: 13px; color: var(--primary-dark); }
 .scan-preview-bc { font-family: var(--font-tech); font-size: 11px; color: var(--text-soft); margin-top: 2px; }
 .scan-preview-hint { font-size: 11px; color: var(--text-soft); font-style: italic; margin-top: 4px; }
-/* ScanResultModal — consulta tras escaneo desde Pantry */
+/* ScanIntelModal — veredicto de precio + consulta de despensa tras escanear */
 .scan-result-hero { display: flex; gap: 12px; align-items: center; margin: 0 16px 14px; padding: 12px 14px; background: white; border: 1px solid var(--border); border-radius: 14px; }
 .scan-result-img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex-shrink: 0; background: var(--bg); }
 .scan-result-body { flex: 1; min-width: 0; }
@@ -389,6 +389,50 @@ body { font-family: var(--font-body); background: var(--bg); color: var(--text);
 .scan-result-notfound { margin: 0 16px 14px; padding: 14px; background: var(--bg); border: 1px dashed var(--text-soft); border-radius: 14px; }
 .scan-result-notfound .srnf-head { font-size: 14px; font-weight: 600; color: var(--text); }
 .scan-result-notfound .srnf-sub { font-size: 12px; color: var(--text-soft); margin: 8px 0 14px; line-height: 1.45; }
+/* VEREDICTO DE ESCANEO — la respuesta grande, legible de un vistazo */
+.verdict-card { margin: 0 16px 12px; border-radius: 16px; padding: 16px 16px 14px; border: 1.5px solid; }
+.verdict-card.good    { background: linear-gradient(135deg,#E8F5E9,#C8E6C9); border-color: #66BB6A; }
+.verdict-card.warn    { background: linear-gradient(135deg,#FFF8E1,#FFECB3); border-color: #FBC02D; }
+.verdict-card.neutral { background: white; border-color: var(--border); }
+.verdict-card .vc-head { display: flex; gap: 10px; align-items: flex-start; }
+.verdict-card .vc-emoji { font-size: 26px; line-height: 1; flex-shrink: 0; }
+.verdict-card .vc-title { font-size: 15.5px; font-weight: 700; color: var(--text); line-height: 1.25; }
+.verdict-card .vc-sub { font-size: 12.5px; color: var(--text-soft); margin-top: 3px; line-height: 1.4; }
+.verdict-card .vc-hero { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; }
+.verdict-card .vc-price { font-family: var(--font-tech); font-size: 30px; font-weight: 700; line-height: 1; color: var(--text); }
+.verdict-card .vc-where { font-size: 13px; color: var(--text); font-weight: 600; }
+.verdict-card .vc-when { font-size: 11px; color: var(--text-soft); }
+.verdict-card .vc-savings { margin-top: 10px; padding: 8px 12px; background: rgba(255,255,255,0.65); border-radius: 10px; font-size: 13px; color: #7A5A00; font-weight: 600; }
+.price-table { margin: 0 16px 12px; background: white; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+.price-table .pt-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--text-soft); text-transform: uppercase; margin-bottom: 10px; }
+.price-table .pt-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(26,43,60,0.05); }
+.price-table .pt-row:last-child { border-bottom: none; }
+.price-table .pt-row.is-best .pt-store { color: var(--state-completed-text); font-weight: 700; }
+.price-table .pt-row.is-here { background: var(--primary-faint); margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: 8px; }
+.price-table .pt-store { flex: 1; font-size: 13px; font-weight: 500; color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.price-table .pt-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 2px 6px; border-radius: 6px; background: var(--primary-faint); color: var(--primary-dark); flex-shrink: 0; }
+.price-table .pt-price { font-family: var(--font-tech); font-size: 15px; font-weight: 700; color: var(--text); }
+.price-table .pt-when { font-size: 10px; color: var(--text-soft); min-width: 58px; text-align: right; }
+.capture-block { margin: 0 16px 12px; background: white; border: 1.5px dashed var(--primary-light); border-radius: 14px; padding: 14px; }
+.capture-block .cb-label { font-size: 12.5px; font-weight: 600; color: var(--primary-dark); margin-bottom: 3px; }
+.capture-block .cb-hint { font-size: 11.5px; color: var(--text-soft); font-style: italic; margin-bottom: 10px; line-height: 1.4; }
+.capture-block .cb-row { display: flex; gap: 8px; align-items: stretch; }
+.capture-block .cb-row .input-with-prefix { flex: 1; }
+.capture-block .cb-row .text-input { padding-left: 32px; font-family: var(--font-tech); font-weight: 600; font-size: 17px; }
+.capture-block .cb-save { flex-shrink: 0; background: var(--primary-dark); color: white; border: none; border-radius: 12px; padding: 0 20px; font-family: var(--font-body); font-weight: 600; font-size: 14px; cursor: pointer; }
+.capture-block .cb-save:disabled { background: #CCC9C1; cursor: not-allowed; }
+.pantry-state-card { margin: 0 16px 12px; background: white; border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+.pantry-state-card .psc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.pantry-state-card .psc-name { flex: 1; font-size: 14.5px; font-weight: 600; color: var(--text); min-width: 0; }
+.pantry-state-card .psc-qty { display: flex; gap: 10px; justify-content: space-around; padding: 10px; background: #FAFAF7; border-radius: 10px; margin-bottom: 12px; }
+.pantry-state-card .psc-block { text-align: center; flex: 1; }
+.pantry-state-card .psc-num { font-family: var(--font-tech); font-size: 22px; font-weight: 700; color: var(--text); line-height: 1; }
+.pantry-state-card .psc-lbl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-soft); margin-top: 4px; }
+.consume-actions { display: flex; gap: 6px; }
+.consume-btn { flex: 1; padding: 11px 6px; border-radius: 10px; border: 1px solid var(--border); background: white; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1.15; }
+.consume-btn:active { transform: scale(0.97); background: #FAFAF7; }
+.consume-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.consume-btn .cb-emoji { font-size: 16px; }
 /* AddStoreModal — grilla de presets de tiendas */
 .store-presets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 16px 14px; }
 .store-preset { background: white; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 6px; cursor: pointer; transition: all 0.15s; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 86px; }
@@ -850,8 +894,117 @@ body { font-family: var(--font-body); background: var(--bg); color: var(--text);
 .pantry-fab:active { transform: scale(0.92); }
 .pantry-fab-scan { right: 84px; background: white; color: var(--primary-dark); border: 1px solid var(--border); font-size: 22px; box-shadow: 0 6px 20px rgba(26,43,60,0.12); }
 .pantry-fab-scan:active { transform: scale(0.92); }
+/* Escáner global: acción principal, en la posición del pulgar (derecha) */
+.scan-fab-global { font-size: 26px; }
+/* "+" de la despensa: acción secundaria, corrida a la izquierda del escáner */
+.pantry-fab-add { right: 84px; background: white; color: var(--primary-dark); border: 1px solid var(--border); font-size: 28px; box-shadow: 0 6px 20px rgba(26,43,60,0.12); }
+/* Selector "¿dónde estás?" dentro del resultado del escaneo */
+.where-block { margin: 0 16px 12px; }
+.where-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--text-soft); text-transform: uppercase; margin-bottom: 8px; padding-left: 4px; }
+.where-chips { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.where-chips::-webkit-scrollbar { display: none; }
+.where-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 7px; border-radius: 100px; font-size: 12.5px; font-weight: 500; white-space: nowrap; background: white; border: 1.5px solid var(--border); color: var(--text); cursor: pointer; flex-shrink: 0; font-family: var(--font-body); transition: all 0.15s; }
+.where-chip:active { transform: scale(0.97); }
+.where-chip.active { border-color: var(--primary); background: var(--primary-faint); color: var(--primary-dark); font-weight: 700; }
+.where-chip.home { padding-left: 12px; }
 .cart-scan-fab { right: 16px; bottom: calc(var(--nav-height) + var(--safe-bottom) + 100px); background: var(--primary-dark); color: white; font-size: 26px; box-shadow: 0 6px 22px rgba(21,101,192,0.45); border: none; }
 .saving-toast { position: fixed; bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px); left: 50%; transform: translateX(-50%); background: rgba(26,43,60,0.92); color: white; padding: 10px 18px; border-radius: 100px; font-size: 12.5px; font-weight: 500; z-index: 60; animation: fadeIn 0.2s; }
+
+/* ═══ FASE B — LISTA VIVA ═══ */
+.budget-card { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.budget-card.compact { padding: 10px 12px; }
+.budget-card.over { border-color: var(--state-overdue-border); background: var(--state-overdue-bg); }
+.budget-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.budget-name { font-family: var(--font-tech); font-weight: 600; font-size: 15px; }
+.budget-nums { font-family: var(--font-tech); font-size: 14px; color: var(--text-soft); }
+.budget-nums strong { color: var(--text); font-size: 16px; }
+.budget-track { height: 10px; background: #EEE8DD; border-radius: 6px; overflow: hidden; display: flex; margin: 8px 0 6px; }
+.budget-fill { height: 100%; background: var(--primary-dark); }
+.budget-fill.extra { background: repeating-linear-gradient(45deg, #90CAF9, #90CAF9 5px, #BBDEFB 5px, #BBDEFB 10px); }
+.budget-card.over .budget-fill { background: var(--state-overdue-text); }
+.budget-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-soft); flex-wrap: wrap; }
+
+.list-add { display: flex; gap: 8px; padding: 12px 16px 6px; }
+.list-add input { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: var(--font-body); background: white; color: var(--text); }
+.list-add input:focus { outline: 2px solid var(--primary-faint); border-color: var(--primary-dark); }
+.list-add-btn { border: none; background: var(--primary-dark); color: white; border-radius: 12px; padding: 0 16px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.list-add-btn:disabled { background: #CCC9C1; }
+.list-suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 16px 8px; }
+.list-suggest-chip { border: 1px solid var(--border); background: white; border-radius: 100px; padding: 7px 12px; font-size: 13px; cursor: pointer; color: var(--text); }
+
+.list-group { margin-top: 14px; }
+.list-group-head { display: flex; align-items: center; gap: 8px; padding: 0 20px 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-soft); }
+.list-group-head .title { flex: 1; }
+.list-group-head .count { font-family: var(--font-tech); background: white; border: 1px solid var(--border); border-radius: 10px; padding: 0 8px; }
+.list-row { display: flex; align-items: center; gap: 10px; background: white; margin: 0 16px 6px; padding: 12px 10px 12px 12px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; min-height: 58px; }
+.list-row:active { transform: scale(0.99); }
+.list-check { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--primary-dark); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; flex-shrink: 0; font-size: 16px; }
+.list-row.done { background: #F7F5F0; }
+.list-row.done .list-check { background: var(--state-completed-text); border-color: var(--state-completed-text); }
+.list-row.done .list-name { text-decoration: line-through; color: var(--text-soft); }
+.list-body { flex: 1; min-width: 0; }
+.list-name { font-size: 15.5px; line-height: 1.25; color: var(--text); }
+.list-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 11.5px; color: var(--text-soft); margin-top: 3px; }
+.list-tag { border-radius: 6px; padding: 0 6px; font-weight: 600; }
+.list-tag.out { background: var(--state-overdue-bg); color: var(--state-overdue-text); }
+.list-tag.low { background: var(--state-pending-bg); color: #B07800; }
+.list-tag.scan { background: var(--primary-faint); color: var(--primary-dark); }
+.list-store-btn { background: none; border: none; padding: 2px; cursor: pointer; flex-shrink: 0; }
+.list-store-none { display: inline-flex; width: 30px; height: 30px; border-radius: 8px; border: 1px dashed var(--border); align-items: center; justify-content: center; font-size: 15px; }
+.list-del { background: none; border: none; color: #B9B2A5; font-size: 15px; padding: 6px; cursor: pointer; flex-shrink: 0; }
+.list-hint { font-size: 12px; color: var(--text-soft); text-align: center; padding: 6px 24px; font-style: italic; }
+.list-clear { display: block; width: calc(100% - 32px); margin: 8px 16px 0; padding: 13px; border-radius: 12px; border: 1px dashed var(--state-completed-text); background: var(--state-completed-bg); color: var(--state-completed-text); font-weight: 600; font-size: 14px; cursor: pointer; }
+.list-clear-confirm { margin: 8px 16px 0; padding: 12px; border-radius: 12px; background: white; border: 1px solid var(--border); font-size: 14px; display: flex; flex-direction: column; gap: 10px; }
+.list-clear-confirm div { display: flex; gap: 8px; justify-content: flex-end; }
+.list-clear-confirm button { border: 1px solid var(--border); background: white; border-radius: 10px; padding: 8px 16px; font-weight: 600; cursor: pointer; }
+.list-clear-confirm button.yes { background: var(--state-completed-text); color: white; border: none; }
+.list-store-options { display: flex; flex-direction: column; gap: 6px; padding: 0 16px; }
+.list-store-opt { display: flex; align-items: center; gap: 12px; background: white; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 15px; cursor: pointer; text-align: left; color: var(--text); }
+.list-store-opt.active { border-color: var(--primary-dark); background: var(--primary-faint); }
+
+.pantry-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.pa-btn { border: 1px solid var(--border); background: white; border-radius: 10px; padding: 9px 10px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text); min-width: 74px; }
+.pa-btn.open { color: var(--primary-dark); }
+.pa-btn.finish { color: var(--state-overdue-text); }
+.pa-btn.list { color: var(--state-completed-text); }
+.pa-btn:disabled { opacity: 0.35; cursor: default; }
+.pantry-row.with-actions { flex-wrap: wrap; }
+
+.have-product { display: flex; align-items: center; gap: 12px; padding: 0 18px 12px; }
+.have-product img, .have-noimg { width: 54px; height: 54px; border-radius: 10px; object-fit: contain; background: white; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+.have-name { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.have-sub { font-size: 12px; color: var(--text-soft); }
+.have-verdict { margin: 0 16px 10px; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: white; }
+.have-verdict .t { font-family: var(--font-tech); font-weight: 700; font-size: 20px; margin-bottom: 4px; }
+.have-verdict .b { font-size: 14px; color: var(--text); }
+.have-verdict.have { background: var(--state-completed-bg); border-color: var(--state-completed-border); }
+.have-verdict.have .t { color: var(--state-completed-text); }
+.have-verdict.low { background: var(--state-pending-bg); border-color: var(--state-pending-border); }
+.have-verdict.low .t { color: #B07800; }
+.have-verdict.out { background: var(--state-overdue-bg); border-color: var(--state-overdue-border); }
+.have-verdict.out .t { color: var(--state-overdue-text); }
+.have-verdict.ask, .have-verdict.none { background: white; }
+.have-actions { display: flex; gap: 8px; padding: 0 16px 6px; }
+.have-verdict .have-actions { padding: 12px 0 0; }
+.have-actions.col { flex-direction: column; }
+.have-actions button { flex: 1; border: 1px solid var(--border); background: white; border-radius: 12px; padding: 13px 8px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--primary-dark); }
+.have-actions button:disabled { opacity: 0.4; cursor: default; }
+.have-pick { padding: 0 16px; display: flex; flex-direction: column; gap: 6px; }
+.have-pick input { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 16px; font-family: var(--font-body); }
+.have-pick-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; background: white; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 14px; cursor: pointer; color: var(--text); }
+.have-pick-row small { color: var(--text-soft); white-space: nowrap; }
+.have-pick-cancel { background: none; border: none; color: var(--text-soft); padding: 10px; cursor: pointer; }
+
+.ticket-row { background: white; margin: 0 16px 6px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; }
+.ticket-top { display: flex; align-items: center; gap: 10px; }
+.ticket-body { flex: 1; min-width: 0; }
+.ticket-store { font-weight: 600; font-size: 14.5px; }
+.ticket-date { font-size: 12px; color: var(--text-soft); }
+.ticket-total { font-family: var(--font-tech); font-weight: 600; font-size: 15px; }
+.ticket-lines { margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 6px; }
+.ticket-line { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 3px 0; }
+.ticket-line span:last-child { font-family: var(--font-tech); white-space: nowrap; }
+.scanner-version { font-size: 10px; color: var(--text-soft); text-align: center; letter-spacing: 0.5px; }
 </style>
 
 <script type="text/babel">
@@ -1043,6 +1196,69 @@ async function lookupProductByBarcode(barcode) {
   }
 
   return null;
+}
+
+// ───────────────────────────────────────────────────────────────────────
+// INTELIGENCIA DE ESCANEO
+// Una sola llamada al backend responde todo lo que necesito frente al
+// anaquel: qué es, si ya lo tengo en casa, a cuánto lo he visto en cada
+// tienda, dónde conviene comprarlo y — si estoy parado en una tienda —
+// si este anaquel es el correcto o me conviene esperar.
+// ───────────────────────────────────────────────────────────────────────
+async function fetchScanIntel(householdId, barcode, storeId = null) {
+  if (!householdId || !barcode) return null;
+  const { data, error } = await sb.rpc('scan_intel', {
+    p_household_id: householdId,
+    p_barcode: barcode,
+    p_store_id: storeId || null
+  });
+  if (error) { console.error('[scan_intel]', error); return null; }
+  return data;
+}
+
+// Guarda un precio VISTO en el anaquel, sin comprar. Es el motor que llena
+// la memoria de precios: cada escaneo alimenta la comparación futura.
+async function saveObservedPrice({ householdId, storeId, productName, unitPrice, pantryItemId = null, productId = null }) {
+  const { data, error } = await sb.rpc('record_observed_price', {
+    p_household_id: householdId,
+    p_store_id: storeId,
+    p_product_name: productName,
+    p_unit_price: unitPrice,
+    p_pantry_item_id: pantryItemId || null,
+    p_product_id: productId || null
+  });
+  if (error) { console.error('[record_observed_price]', error); return { success: false, error: error.message }; }
+  return data;
+}
+
+// Consumo: el paso que cierra el ciclo de la despensa.
+// mode: 'open_one' | 'finish_one' | 'add_one'
+async function consumePantryItem(pantryItemId, mode) {
+  const { data, error } = await sb.rpc('consume_pantry_item', {
+    p_pantry_item_id: pantryItemId, p_mode: mode
+  });
+  if (error) { console.error('[consume_pantry_item]', error); return { success: false, error: error.message }; }
+  return data;
+}
+
+// El texto que se lee frente al anaquel, según el veredicto del backend
+const VERDICT_UI = {
+  aqui_conviene:      { emoji: '✅', title: 'Estás en el lugar correcto', tone: 'good' },
+  mas_barato_en_otra: { emoji: '💸', title: 'Más barato en otra tienda',  tone: 'warn' },
+  sin_precio_aqui:    { emoji: '🆕', title: 'Nunca registraste precio aquí', tone: 'neutral' },
+  solo_referencia:    { emoji: '📊', title: 'Tus precios registrados',    tone: 'neutral' },
+  sin_datos:          { emoji: '🌱', title: 'Todavía sin precios',        tone: 'neutral' },
+};
+
+function fmtAgo(d) {
+  if (!d) return '';
+  const days = Math.floor((Date.now() - new Date(d).getTime()) / 86400000);
+  if (days <= 0) return 'hoy';
+  if (days === 1) return 'ayer';
+  if (days < 30) return `hace ${days} días`;
+  if (days < 365) { const m = Math.floor(days / 30); return `hace ${m} ${m === 1 ? 'mes' : 'meses'}`; }
+  const y = Math.floor(days / 365);
+  return `hace ${y} ${y === 1 ? 'año' : 'años'}`;
 }
 
 const TASK_DETAILS = {
@@ -1401,9 +1617,9 @@ function usePantry(householdId) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (silent = false) => {
     if (!householdId) { setLoading(false); return; }
-    setLoading(true);
+    if (silent !== true) setLoading(true);
     const { data, error } = await sb
       .from('pantry_inventory')
       .select('*, best_store:best_store_id(id, name, initial, logo_class), suggested_store:suggested_store_id(id, name, initial, logo_class)')
@@ -1415,6 +1631,15 @@ function usePantry(householdId) {
   }, [householdId]);
 
   useEffect(() => { load(); }, [load]);
+
+  // Tiempo real: si Gloria toca "Se acabó" en la cocina, todos lo ven
+  useEffect(() => {
+    if (!householdId) return;
+    const ch = sb.channel('despensa-' + householdId)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'pantry_inventory', filter: 'household_id=eq.' + householdId }, () => load(true))
+      .subscribe();
+    return () => { sb.removeChannel(ch); };
+  }, [householdId, load]);
 
   // Deriva in_use/in_stock a partir de un estado conceptual (para inserciones
   // simples sin cantidades explícitas)
@@ -1456,6 +1681,7 @@ function usePantry(householdId) {
       return;
     }
     setItems(prev => prev.map(i => i.id === optimistic.id ? data : i));
+    return data;
   };
 
   // Actualiza cantidades reales. El trigger recalcula `state` solo.
@@ -1557,7 +1783,10 @@ function usePantry(householdId) {
     return data || [];
   };
 
-  return { items, loading, saving, addItem, updateState, updateQuantities, updateCategory, updateMeta, updateName, removeItem, acceptSuggestion, dismissSuggestion, fetchPriceHistory };
+  // OJO: `reload` faltaba en este objeto y CartView lo llamaba tras cerrar el
+  // carrito → TypeError que abortaba handleClose y dejaba al usuario atrapado
+  // en la pantalla del carrito ya vacío. (Corregido ago 2026.)
+  return { items, loading, saving, reload: load, addItem, updateState, updateQuantities, updateCategory, updateMeta, updateName, removeItem, acceptSuggestion, dismissSuggestion, fetchPriceHistory };
 }
 
 // ─── useStores ────────────────────────────────────────────────────────────
@@ -1829,7 +2058,7 @@ function OnboardingModal({ session, onCreate }) {
     <div className="modal-backdrop" style={{alignItems:'center'}}>
       <div className="modal-sheet" onClick={e => e.stopPropagation()} style={{borderRadius:24, maxWidth:420, margin:'0 16px'}}>
         <div className="modal-handle"></div>
-        <div className="modal-head"><h2>Bienvenido a CLP 🏡</h2><div className="sub">Vamos a crear tu hogar</div></div>
+        <div className="modal-head"><h2>Bienvenido a Mi Carrito 🛒</h2><div className="sub">Vamos a crear tu hogar</div></div>
         <div style={{padding:'0 22px 8px', fontFamily:'var(--font-display)', fontStyle:'italic', textAlign:'center', color:'var(--text-soft)', fontSize:14}}>
           Después podrás invitar a más miembros desde el perfil.
         </div>
@@ -2185,51 +2414,671 @@ function TaskDetailScreen({ task, onBack }) {
 // ═══════════════════════════════════════════════════════════════════════════
 // COMPRAS — conectado a BD (sesión 15, Fase 3)
 // ═══════════════════════════════════════════════════════════════════════════
-function ShoppingScreen({ householdId, userId, activeStore, onOpenStore, onBack }) {
-  const [tab, setTab] = useState('stores');
-  const { stores, addStore, updateStore, reload: reloadStores } = useStores(householdId);
-  const { byStore, reload: reloadStoreCarts } = useStoreCarts(householdId);
-  const [showAddStore, setShowAddStore] = useState(false);
-  const [editingStore, setEditingStore] = useState(null);
+// ═══════════════════════════════════════════════════════════════════════════
+// FASE B — LISTA VIVA (dic 2026)
+// Una lista, tres momentos: la cocina ("Abrí uno / Se acabó"), la tienda
+// (tachar en vivo entre teléfonos) y la casa (el ticket alimenta precios y
+// gastos). Los precios de HOY los da Zyft; esta app cuida lo que hay en casa.
+// ═══════════════════════════════════════════════════════════════════════════
+const APP_VERSION = 'Mi Carrito v2.0 — Lista viva';
 
-  if (activeStore) {
-    return <CartView
-      householdId={householdId} userId={userId} store={activeStore}
-      onBack={() => { onBack(); reloadStoreCarts(); }} />;
+function normName(s) {
+  return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function money(n) {
+  if (n === null || n === undefined || isNaN(n)) return '—';
+  return '$' + Number(n).toFixed(2);
+}
+
+// ─── Lista compartida en tiempo real ──────────────────────────────────────
+function useShoppingList(householdId, userId) {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    if (!householdId) { setLoading(false); return; }
+    const { data, error } = await sb.from('shopping_list')
+      .select('*, store:store_id(id, name, initial, logo_class)')
+      .eq('household_id', householdId)
+      .order('added_at', { ascending: true });
+    if (error) console.error('[useShoppingList] load:', error);
+    else setItems(data || []);
+    setLoading(false);
+  }, [householdId]);
+
+  useEffect(() => { load(); }, [load]);
+
+  // Lo que Ruth tacha en Coles aparece tachado en el teléfono de Roy en Aldi
+  useEffect(() => {
+    if (!householdId) return;
+    const ch = sb.channel('lista-' + householdId)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'shopping_list', filter: 'household_id=eq.' + householdId }, () => load())
+      .subscribe();
+    return () => { sb.removeChannel(ch); };
+  }, [householdId, load]);
+
+  const isOnList = useCallback((pantryItemId) =>
+    items.some(i => i.pantry_item_id === pantryItemId && !i.checked_at), [items]);
+
+  const add = async ({ name, pantry_item_id = null, store_id = null, source = 'manual' }) => {
+    const clean = (name || '').trim();
+    if (!clean || !householdId) return { ok: false };
+    if (pantry_item_id && isOnList(pantry_item_id)) return { ok: true, dup: true };
+    const tempId = 'temp-' + Date.now();
+    setItems(prev => [...prev, { id: tempId, household_id: householdId, name: clean, pantry_item_id, store_id, source, added_by: userId, added_at: new Date().toISOString(), checked_at: null }]);
+    const { error } = await sb.from('shopping_list').insert({ household_id: householdId, name: clean, pantry_item_id, store_id, source });
+    if (error) {
+      console.error('[useShoppingList] add:', error);
+      setItems(prev => prev.filter(i => i.id !== tempId));
+      alert('No pude agregar a la lista: ' + error.message);
+      return { ok: false };
+    }
+    load();
+    return { ok: true };
+  };
+
+  const toggle = async (item) => {
+    if (String(item.id).startsWith('temp-')) return;
+    const patch = item.checked_at
+      ? { checked_at: null, checked_by: null }
+      : { checked_at: new Date().toISOString(), checked_by: userId };
+    setItems(prev => prev.map(i => i.id === item.id ? { ...i, ...patch } : i));
+    const { error } = await sb.from('shopping_list').update(patch).eq('id', item.id);
+    if (error) { console.error('[useShoppingList] toggle:', error); alert('No pude actualizar: ' + error.message); load(); }
+  };
+
+  const setStore = async (item, store) => {
+    setItems(prev => prev.map(i => i.id === item.id ? { ...i, store_id: store?.id || null, store: store || null } : i));
+    const { error } = await sb.from('shopping_list').update({ store_id: store?.id || null }).eq('id', item.id);
+    if (error) { console.error('[useShoppingList] setStore:', error); load(); }
+  };
+
+  const remove = async (item) => {
+    setItems(prev => prev.filter(i => i.id !== item.id));
+    const { error } = await sb.from('shopping_list').delete().eq('id', item.id);
+    if (error) { console.error('[useShoppingList] remove:', error); load(); }
+  };
+
+  const clearChecked = async () => {
+    const ids = items.filter(i => i.checked_at).map(i => i.id);
+    if (ids.length === 0) return;
+    setItems(prev => prev.filter(i => !i.checked_at));
+    const { error } = await sb.from('shopping_list').delete().in('id', ids);
+    if (error) { console.error('[useShoppingList] clearChecked:', error); load(); }
+  };
+
+  return { items, loading, reload: load, add, toggle, setStore, remove, clearChecked, isOnList };
+}
+
+// ─── Presupuesto por partida (La Morada, Hallacas…) ───────────────────────
+function useBudget(householdId) {
+  const [lines, setLines] = useState([]);
+  const load = useCallback(async () => {
+    if (!householdId) return;
+    const { data, error } = await sb.rpc('budget_status', { p_household_id: householdId });
+    if (error) { console.error('[useBudget]', error); return; }
+    if (Array.isArray(data)) setLines(data);
+  }, [householdId]);
+  useEffect(() => { load(); }, [load]);
+  return { lines, reload: load };
+}
+
+// ─── Último precio pagado (de los tickets) para estimar la lista ──────────
+function useLastPrices(householdId) {
+  const [prices, setPrices] = useState({ byItem: {}, byName: {} });
+  useEffect(() => {
+    if (!householdId) return;
+    (async () => {
+      const { data, error } = await sb.from('price_history')
+        .select('product_name, pantry_item_id, unit_price, unit, quantity, recorded_at, store:store_id(name)')
+        .eq('household_id', householdId)
+        .order('recorded_at', { ascending: false })
+        .limit(2000);
+      if (error) { console.error('[useLastPrices]', error); return; }
+      const byItem = {}, byName = {};
+      (data || []).forEach(r => {
+        const unitPrice = Number(r.unit_price);
+        const line = r.unit === 'kg' ? Math.round(unitPrice * Number(r.quantity || 1) * 100) / 100 : unitPrice;
+        const entry = { price: line, unit: r.unit || 'ud', unit_price: unitPrice, at: r.recorded_at, store: r.store?.name || '' };
+        if (r.pantry_item_id && !byItem[r.pantry_item_id]) byItem[r.pantry_item_id] = entry;
+        const k = normName(r.product_name);
+        if (k && !byName[k]) byName[k] = entry;
+      });
+      setPrices({ byItem, byName });
+    })();
+  }, [householdId]);
+  return prices;
+}
+
+function findLastPrice(prices, item) {
+  if (!item) return null;
+  if (item.pantry_item_id && prices.byItem[item.pantry_item_id]) return prices.byItem[item.pantry_item_id];
+  const k = normName(item.name);
+  if (k.length < 4) return null;
+  if (prices.byName[k]) return prices.byName[k];
+  let best = null;
+  for (const [name, e] of Object.entries(prices.byName)) {
+    const hit = (k.length >= 5 && name.includes(k)) || (name.length >= 5 && k.includes(name));
+    if (hit && (!best || e.at > best.at)) best = e;
+  }
+  return best;
+}
+
+function useMemberNames(householdId) {
+  const [names, setNames] = useState({});
+  useEffect(() => {
+    if (!householdId) return;
+    sb.from('household_members').select('profile_id, short_name, display_name')
+      .eq('household_id', householdId).eq('active', true)
+      .then(({ data }) => {
+        const m = {};
+        (data || []).forEach(r => { if (r.profile_id) m[r.profile_id] = r.short_name || (r.display_name || '').split(' ')[0]; });
+        setNames(m);
+      });
+  }, [householdId]);
+  return names;
+}
+
+const LIST_SOURCE = {
+  se_acabo: { label: 'Se acabó', cls: 'out' },
+  por_acabarse: { label: 'Por acabarse', cls: 'low' },
+  escaner: { label: 'Escaneado', cls: 'scan' },
+  manual: null,
+};
+
+// ─── Barra de presupuesto ─────────────────────────────────────────────────
+function BudgetBar({ line, extra = 0, compact = false }) {
+  if (!line) return null;
+  const spent = Number(line.spent || 0);
+  const amount = line.amount ? Number(line.amount) : null;
+  const pctSpent = amount ? Math.min(100, (spent / amount) * 100) : 0;
+  const pctExtra = amount ? Math.min(100 - pctSpent, (extra / amount) * 100) : 0;
+  const over = amount && spent + extra > amount;
+  const days = (new Date(line.end_date) - new Date(line.start_date)) / 86400000;
+  const period = !line.anchored
+    ? 'últimos 14 días'
+    : days > 60
+      ? `desde el ${formatDateShort(line.start_date)}`
+      : `${formatDateShort(line.start_date)} – ${formatDateShort(line.end_date)}`;
+  return (
+    <div className={'budget-card' + (compact ? ' compact' : '') + (over ? ' over' : '')}>
+      <div className="budget-top">
+        <span className="budget-name">{line.name}</span>
+        <span className="budget-nums">
+          <strong>{money(spent)}</strong>{amount ? <> de {money(amount)}</> : null}
+        </span>
+      </div>
+      {amount ? (
+        <div className="budget-track">
+          <div className="budget-fill" style={{ width: pctSpent + '%' }}></div>
+          {extra > 0 && <div className="budget-fill extra" style={{ width: pctExtra + '%' }}></div>}
+        </div>
+      ) : null}
+      <div className="budget-foot">
+        <span>{line.partida} · {period}</span>
+        {extra > 0 && amount ? <span>lista ≈ {money(extra)} · {over ? 'te pasas' : 'quedan ' + money(amount - spent - extra)}</span> : null}
+      </div>
+    </div>
+  );
+}
+
+// ─── Selector de tienda para un renglón de la lista ───────────────────────
+function ListStorePicker({ stores, current, onPick, onClose }) {
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-sheet" onClick={e => e.stopPropagation()}>
+        <div className="modal-head"><h2>¿Dónde se compra?</h2></div>
+        <div className="list-store-options">
+          <button className={'list-store-opt' + (!current ? ' active' : '')} onClick={() => onPick(null)}>
+            <div className="store-logo logo-default" style={{ width: 34, height: 34, fontSize: 16 }}>🛒</div>
+            <span>Cualquier tienda</span>
+          </button>
+          {stores.filter(s => s.active !== false).map(s => (
+            <button key={s.id} className={'list-store-opt' + (current === s.id ? ' active' : '')} onClick={() => onPick(s)}>
+              <StoreLogo store={s} size={34} />
+              <span>{s.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Pestaña LISTA ────────────────────────────────────────────────────────
+function ListTab({ householdId, list, stores, pantryItems, budget, onToast }) {
+  const prices = useLastPrices(householdId);
+  const names = useMemberNames(householdId);
+  const [text, setText] = useState('');
+  const [storeFor, setStoreFor] = useState(null);
+  const [confirmClear, setConfirmClear] = useState(false);
+
+  const open = list.items.filter(i => !i.checked_at);
+  const done = list.items.filter(i => i.checked_at);
+
+  const q = normName(text);
+  const suggestions = q.length >= 2
+    ? pantryItems.filter(p => normName(p.name).includes(q)).slice(0, 5)
+    : [];
+
+  const estimate = useMemo(() => {
+    let total = 0, missing = 0;
+    open.forEach(i => { const p = findLastPrice(prices, i); if (p) total += p.price; else missing++; });
+    return { total: Math.round(total * 100) / 100, missing };
+  }, [open, prices]);
+
+  const comida = budget.find(b => b.name === 'Comida');
+
+  const groups = useMemo(() => {
+    const g = new Map();
+    open.forEach(i => {
+      const key = i.store_id || 'none';
+      if (!g.has(key)) g.set(key, { store: i.store || stores.find(s => s.id === i.store_id) || null, items: [] });
+      g.get(key).items.push(i);
+    });
+    return [...g.entries()].sort((a, b) => (a[0] === 'none' ? -1 : b[0] === 'none' ? 1 : (a[1].store?.name || '').localeCompare(b[1].store?.name || '')));
+  }, [open, stores]);
+
+  const submit = async (pantryItem = null) => {
+    const name = pantryItem ? pantryItem.name : text;
+    if (!name.trim()) return;
+    const r = await list.add({ name, pantry_item_id: pantryItem?.id || null, store_id: pantryItem?.best_store_id || null });
+    if (r.dup) onToast('Ya estaba en la lista');
+    setText('');
+  };
+
+  const renderRow = (it) => {
+    const src = LIST_SOURCE[it.source];
+    const p = findLastPrice(prices, it);
+    const who = it.checked_at ? names[it.checked_by] : names[it.added_by];
+    return (
+      <div key={it.id} className={'list-row' + (it.checked_at ? ' done' : '')} onClick={() => list.toggle(it)}>
+        <span className="list-check">{it.checked_at ? '✓' : ''}</span>
+        <div className="list-body">
+          <div className="list-name">{it.name}</div>
+          <div className="list-meta">
+            {src && <span className={'list-tag ' + src.cls}>{src.label}</span>}
+            {p && <span>≈ {money(p.price)}{p.store ? ' · ' + p.store : ''}</span>}
+            {who && <span>{it.checked_at ? 'lo echó ' : ''}{who}</span>}
+          </div>
+        </div>
+        {!it.checked_at && (
+          <button className="list-store-btn" onClick={e => { e.stopPropagation(); setStoreFor(it); }} aria-label="Elegir tienda">
+            {it.store ? <StoreLogo store={it.store} size={30} /> : <span className="list-store-none">🏪</span>}
+          </button>
+        )}
+        <button className="list-del" onClick={e => { e.stopPropagation(); list.remove(it); }} aria-label="Quitar">✕</button>
+      </div>
+    );
+  };
+
+  return (
+    <>
+      {comida && <div style={{ padding: '14px 16px 0' }}><BudgetBar line={comida} extra={estimate.total} compact /></div>}
+
+      <div className="list-add">
+        <input
+          value={text}
+          onChange={e => setText(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter') submit(); }}
+          placeholder="¿Qué falta? ej. café, cebolla…" />
+        <button className="list-add-btn" onClick={() => submit()} disabled={!text.trim()}>Agregar</button>
+      </div>
+      {suggestions.length > 0 && (
+        <div className="list-suggest">
+          {suggestions.map(p => (
+            <button key={p.id} className="list-suggest-chip" onClick={() => submit(p)}>
+              {list.isOnList(p.id) ? '✓ ' : '+ '}{p.name}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {list.loading && <div className="empty" style={{ padding: '30px 22px' }}>Cargando lista…</div>}
+
+      {!list.loading && open.length === 0 && done.length === 0 && (
+        <div className="ph-card" style={{ marginTop: 16 }}>
+          <span className="emoji">📝</span>
+          <div className="title">La lista está vacía</div>
+          <div className="body">Cuando alguien toque <strong>“Se acabó”</strong> en la despensa, el producto aparece aquí solo. También puedes escribirlo arriba.</div>
+        </div>
+      )}
+
+      {groups.map(([key, g]) => (
+        <div key={key} className="list-group">
+          <div className="list-group-head">
+            {g.store ? <StoreLogo store={g.store} size={22} /> : <span>🛒</span>}
+            <span className="title">{g.store ? g.store.name : 'Cualquier tienda'}</span>
+            <span className="count">{g.items.length}</span>
+          </div>
+          {g.items.map(renderRow)}
+        </div>
+      ))}
+
+      {open.length > 0 && estimate.missing > 0 && (
+        <div className="list-hint">{estimate.missing} {estimate.missing === 1 ? 'producto sin precio' : 'productos sin precio'} todavía: se completan con los próximos tickets.</div>
+      )}
+
+      {done.length > 0 && (
+        <div className="list-group">
+          <div className="list-group-head done">
+            <span>🛍️</span><span className="title">Ya en el carrito</span><span className="count">{done.length}</span>
+          </div>
+          {done.map(renderRow)}
+          {!confirmClear ? (
+            <button className="list-clear" onClick={() => setConfirmClear(true)}>Terminamos de comprar · quitar los tachados</button>
+          ) : (
+            <div className="list-clear-confirm">
+              <span>¿Quitar {done.length} {done.length === 1 ? 'producto tachado' : 'productos tachados'} de la lista?</span>
+              <div>
+                <button onClick={() => setConfirmClear(false)}>No</button>
+                <button className="yes" onClick={async () => { await list.clearChecked(); setConfirmClear(false); onToast('Lista limpia. Ahora la foto del ticket 📸'); }}>Sí, quitar</button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="list-hint" style={{ marginTop: 18 }}>¿Precio de hoy en otras tiendas? Escanéalo en Zyft. Aquí se ve lo que pagaron ustedes.</div>
+
+      {storeFor && (
+        <ListStorePicker stores={stores} current={storeFor.store_id}
+          onClose={() => setStoreFor(null)}
+          onPick={async (s) => { await list.setStore(storeFor, s); setStoreFor(null); }} />
+      )}
+    </>
+  );
+}
+
+// ─── Resultado del escaneo: "¿lo tengo en casa?" ─────────────────────────
+function ScanHaveModal({ scanned, householdId, pantryItems, list, onClose, onCreateInPantry, onChanged, onToast }) {
+  const [intel, setIntel] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [picking, setPicking] = useState(false);
+  const [q, setQ] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const run = useCallback(async () => {
+    setLoading(true);
+    setIntel(await fetchScanIntel(householdId, scanned.barcode));
+    setLoading(false);
+  }, [householdId, scanned.barcode]);
+  useEffect(() => { run(); }, [run]);
+
+  const pi = intel?.pantry_item || null;
+  const productName = intel?.product?.name || scanned.name || 'Producto sin nombre';
+  const brand = intel?.product?.brand || scanned.brand;
+  const image = intel?.product?.image_url || scanned.image_url;
+
+  const link = async (itemId) => {
+    setBusy(true);
+    const { data, error } = await sb.rpc('link_barcode_to_pantry', {
+      p_pantry_item_id: itemId, p_barcode: scanned.barcode,
+      p_name: scanned.name || null, p_brand: scanned.brand || null, p_image_url: scanned.image_url || null
+    });
+    setBusy(false);
+    if (error || !data?.success) { alert('No pude vincular el código: ' + (error?.message || data?.error)); return; }
+    onToast('Código vinculado ✓ la próxima vez lo reconozco');
+    setPicking(false); setQ('');
+    onChanged(); run();
+  };
+
+  const consume = async (mode) => {
+    if (!pi) return;
+    setBusy(true);
+    const r = await consumePantryItem(pi.id, mode);
+    setBusy(false);
+    if (!r?.success) {
+      onToast(r?.error === 'sin_reserva' ? 'No hay reserva de este' : r?.error === 'nada_en_uso' ? 'No hay ninguno abierto' : 'No se pudo');
+      return;
+    }
+    onToast(r.added_to_list ? `🛒 ${pi.name} → a la lista` : mode === 'open_one' ? 'Abierto ✓' : 'Anotado ✓');
+    onChanged(); list.reload(); run();
+  };
+
+  const addToList = async () => {
+    const r = await list.add({ name: pi ? pi.name : productName, pantry_item_id: pi?.id || null, source: 'escaner' });
+    onToast(r.dup ? 'Ya estaba en la lista' : 'Agregado a la lista ✓');
+  };
+
+  const filtered = normName(q).length >= 2
+    ? pantryItems.filter(p => normName(p.name).includes(normName(q))).slice(0, 8)
+    : pantryItems.slice(0, 8);
+
+  let verdict = null;
+  if (pi && pi.linked) {
+    const u = pi.quantity_in_use, s = pi.quantity_in_stock;
+    verdict = pi.state === 'out'
+      ? { tone: 'out', title: 'Se acabó en casa', body: 'No queda ninguno.' }
+      : pi.state === 'low'
+        ? { tone: 'low', title: 'Por acabarse', body: `${u} abierto${u === 1 ? '' : 's'}, sin reserva.` }
+        : { tone: 'have', title: 'Sí, lo tienes', body: `${u} abierto${u === 1 ? '' : 's'} · ${s} en reserva. No hace falta comprar.` };
   }
 
-  const totalPendingInCarts = Object.values(byStore).reduce((s, c) => s + (c.itemCount || 0), 0);
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-sheet" onClick={e => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose}>✕</button>
+        <div className="modal-head">
+          <h2>📷 ¿Lo tengo en casa?</h2>
+          <div className="sub">La despensa de la casa, no el precio de la tienda</div>
+        </div>
+
+        <div className="have-product">
+          {image ? <img src={image} alt="" /> : <div className="have-noimg">📦</div>}
+          <div>
+            <div className="have-name">{productName}</div>
+            <div className="have-sub">{brand ? brand + ' · ' : ''}{scanned.barcode}</div>
+          </div>
+        </div>
+
+        {loading && <div className="empty" style={{ padding: '20px' }}>Buscando en la despensa…</div>}
+
+        {!loading && verdict && (
+          <>
+            <div className={'have-verdict ' + verdict.tone}>
+              <div className="t">{verdict.title}</div>
+              <div className="b"><strong>{pi.name}</strong> — {verdict.body}</div>
+            </div>
+            <div className="have-actions">
+              <button disabled={busy || !(pi.quantity_in_stock > 0)} onClick={() => consume('open_one')}>Abrí uno</button>
+              <button disabled={busy || !(pi.quantity_in_use > 0)} onClick={() => consume('finish_one')}>Se acabó</button>
+              <button disabled={busy || list.isOnList(pi.id)} onClick={addToList}>{list.isOnList(pi.id) ? '✓ En la lista' : '+ Lista'}</button>
+            </div>
+          </>
+        )}
+
+        {!loading && pi && !pi.linked && !picking && (
+          <div className="have-verdict ask">
+            <div className="t">¿Es «{pi.name}»?</div>
+            <div className="b">Lo encontré por el nombre. Confírmalo y el código queda guardado.</div>
+            <div className="have-actions">
+              <button disabled={busy} onClick={() => link(pi.id)}>Sí, es ese</button>
+              <button disabled={busy} onClick={() => setPicking(true)}>No, es otro</button>
+            </div>
+          </div>
+        )}
+
+        {!loading && !pi && !picking && (
+          <div className="have-verdict none">
+            <div className="t">No lo encuentro en la despensa</div>
+            <div className="b">Si ya lo tienen en casa, elige cuál es y el código queda vinculado.</div>
+            <div className="have-actions col">
+              <button disabled={busy} onClick={() => setPicking(true)}>Es uno que ya tenemos → elegir</button>
+              <button disabled={busy} onClick={onCreateInPantry}>Es nuevo → crearlo en la despensa</button>
+              <button disabled={busy} onClick={addToList}>Solo agregarlo a la lista</button>
+            </div>
+          </div>
+        )}
+
+        {picking && (
+          <div className="have-pick">
+            <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Busca en la despensa… ej. mostaza" />
+            {filtered.map(p => (
+              <button key={p.id} disabled={busy} className="have-pick-row" onClick={() => link(p.id)}>
+                <span>{p.name}</span>
+                <small>{p.quantity_in_use ?? 0} abierto · {p.quantity_in_stock ?? 0} reserva</small>
+              </button>
+            ))}
+            {filtered.length === 0 && <div className="list-hint">Nada con ese nombre.</div>}
+            <button className="have-pick-cancel" onClick={() => setPicking(false)}>Volver</button>
+          </div>
+        )}
+
+        <div className="list-hint" style={{ padding: '10px 18px 18px' }}>¿Cuánto cuesta hoy y dónde? Eso te lo dice Zyft.</div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Pestaña GASTOS ───────────────────────────────────────────────────────
+function GastosTab({ householdId, budget, onReloadBudget }) {
+  const [tickets, setTickets] = useState(null);
+  const [open, setOpen] = useState(null);
+
+  useEffect(() => { onReloadBudget && onReloadBudget(); }, []);
+
+  useEffect(() => {
+    if (!householdId) return;
+    (async () => {
+      const since = new Date(Date.now() - 120 * 86400000).toISOString();
+      const { data, error } = await sb.from('price_history')
+        .select('id, ticket_ref, recorded_at, partida, product_name, unit, unit_price, quantity, quantity_purchased, store:store_id(id, name, initial, logo_class)')
+        .eq('household_id', householdId)
+        .gte('recorded_at', since)
+        .order('recorded_at', { ascending: false })
+        .limit(3000);
+      if (error) { console.error('[GastosTab]', error); setTickets([]); return; }
+      const map = new Map();
+      (data || []).forEach(r => {
+        const key = r.ticket_ref || ((r.store?.id || '') + '|' + (r.recorded_at || '').slice(0, 10));
+        if (!map.has(key)) map.set(key, { key, at: r.recorded_at, store: r.store, partida: r.partida, total: 0, lines: [] });
+        const t = map.get(key);
+        const amount = r.unit === 'kg' ? Math.round(Number(r.unit_price) * Number(r.quantity || 1) * 100) / 100 : Number(r.unit_price) * (r.quantity_purchased || 1);
+        t.total = Math.round((t.total + amount) * 100) / 100;
+        t.lines.push({ ...r, amount });
+      });
+      setTickets([...map.values()].sort((a, b) => (b.at || '').localeCompare(a.at || '')));
+    })();
+  }, [householdId]);
+
+  return (
+    <>
+      <div style={{ padding: '14px 16px 0' }}>
+        {budget.length === 0 && <div className="empty">Sin partidas configuradas.</div>}
+        {budget.map(b => <BudgetBar key={b.id} line={b} />)}
+      </div>
+
+      <div className="list-group">
+        <div className="list-group-head"><span>🧾</span><span className="title">Tickets de los últimos 4 meses</span><span className="count">{tickets ? tickets.length : ''}</span></div>
+        {tickets === null && <div className="empty" style={{ padding: '20px' }}>Cargando…</div>}
+        {tickets && tickets.map(t => (
+          <div key={t.key} className="ticket-row" onClick={() => setOpen(open === t.key ? null : t.key)}>
+            <div className="ticket-top">
+              {t.store ? <StoreLogo store={t.store} size={30} /> : <span>🧾</span>}
+              <div className="ticket-body">
+                <div className="ticket-store">{t.store?.name || 'Tienda'}</div>
+                <div className="ticket-date">{formatDateShort(t.at)} · {t.lines.length} {t.lines.length === 1 ? 'línea' : 'líneas'}{t.partida ? ' · ' + t.partida : ''}</div>
+              </div>
+              <div className="ticket-total">{money(t.total)}</div>
+            </div>
+            {open === t.key && (
+              <div className="ticket-lines">
+                {t.lines.map(l => (
+                  <div key={l.id} className="ticket-line">
+                    <span>{l.product_name}{l.unit === 'kg' ? ` (${Number(l.quantity)} kg)` : (l.quantity_purchased > 1 ? ` ×${l.quantity_purchased}` : '')}</span>
+                    <span>{money(l.amount)}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="list-hint" style={{ marginTop: 14 }}>Para cargar un ticket: foto al chat de Claude en el proyecto Mi Carrito. Anota a mano la partida (ej. “Hallacas”) y lo que no salga impreso.</div>
+    </>
+  );
+}
+
+
+function ShoppingScreen({ householdId, userId }) {
+  const [tab, setTab] = useState('lista');
+  const { stores } = useStores(householdId);
+  const pantry = usePantry(householdId);
+  const list = useShoppingList(householdId, userId);
+  const { lines: budget, reload: reloadBudget } = useBudget(householdId);
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const [scanned, setScanned] = useState(null);
+  const [pantryPrefill, setPantryPrefill] = useState(null);
+  const [toast, setToast] = useState(null);
+
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 2600);
+  };
+
+  const openCount = list.items.filter(i => !i.checked_at).length;
 
   return (
     <>
       <div className="blue-header">
-        <button className="bell">🔔</button>
-        <div className="eyebrow">SECCIÓN</div>
+        <div className="eyebrow">MI CARRITO</div>
         <h1 className="large">Compras</h1>
-        <div className="sub">Tiendas, carritos y despensa</div>
+        <div className="sub">Lista, despensa y gastos de la casa</div>
       </div>
       <div className="shop-tabs">
-        <button className={'shop-tab' + (tab === 'stores' ? ' active' : '')} onClick={() => setTab('stores')}>🏪 Tiendas {totalPendingInCarts > 0 && <span className="badge-count">{totalPendingInCarts}</span>}</button>
-        <button className={'shop-tab' + (tab === 'history' ? ' active' : '')} onClick={() => setTab('history')}>🗂️ Historial</button>
-        <button className={'shop-tab' + (tab === 'pantry' ? ' active' : '')} onClick={() => setTab('pantry')}>📦 Pantry</button>
+        <button className={'shop-tab' + (tab === 'lista' ? ' active' : '')} onClick={() => setTab('lista')}>📝 Lista {openCount > 0 && <span className="badge-count">{openCount}</span>}</button>
+        <button className={'shop-tab' + (tab === 'despensa' ? ' active' : '')} onClick={() => setTab('despensa')}>📦 Despensa</button>
+        <button className={'shop-tab' + (tab === 'gastos' ? ' active' : '')} onClick={() => setTab('gastos')}>💰 Gastos</button>
       </div>
-      {tab === 'stores' && <StoresTab stores={stores} byStore={byStore} onOpenStore={onOpenStore} onAddStore={() => setShowAddStore(true)} onEditStore={setEditingStore} onReload={() => { reloadStores(); reloadStoreCarts(); }} />}
-      {tab === 'history' && <HistoryTab householdId={householdId} stores={stores} />}
-      {tab === 'pantry' && <PantryTab householdId={householdId} />}
-      {showAddStore && (
-        <AddStoreModal onClose={() => setShowAddStore(false)}
-          onAdd={async ({ name, logo_class }) => {
-            const created = await addStore({ name, logo_class });
-            setShowAddStore(false);
-            return created;
-          }} />
+
+      {tab === 'lista' && (
+        <ListTab householdId={householdId} list={list} stores={stores}
+          pantryItems={pantry.items} budget={budget} onToast={showToast} />
       )}
-      {editingStore && (
-        <EditStoreModal
-          store={editingStore}
-          onClose={() => setEditingStore(null)}
-          onSave={async (patch) => updateStore(patch)}
-        />
+      {tab === 'despensa' && (
+        <PantryTab householdId={householdId} pantry={pantry} list={list}
+          externalPrefill={pantryPrefill}
+          onPrefillConsumed={() => setPantryPrefill(null)} />
+      )}
+      {tab === 'gastos' && (
+        <GastosTab householdId={householdId} budget={budget} onReloadBudget={reloadBudget} />
+      )}
+
+      {/* ESCÁNER: responde "¿lo tengo en casa?" desde cualquier pestaña */}
+      <button className="pantry-fab scan-fab-global" onClick={() => setScannerOpen(true)} aria-label="Escanear un producto">📷</button>
+
+      {toast && <div className="saving-toast">{toast}</div>}
+
+      {scannerOpen && (
+        <ScannerModal
+          pantryMode={true}
+          stores={[]}
+          onClose={() => setScannerOpen(false)}
+          onProductScanned={(p) => { setScannerOpen(false); if (p?.barcode) setScanned(p); }} />
+      )}
+
+      {scanned && (
+        <ScanHaveModal
+          scanned={scanned}
+          householdId={householdId}
+          pantryItems={pantry.items}
+          list={list}
+          onToast={showToast}
+          onChanged={() => pantry.reload(true)}
+          onClose={() => { setScanned(null); pantry.reload(true); }}
+          onCreateInPantry={() => {
+            setPantryPrefill({
+              name: scanned.name || '',
+              barcode: scanned.barcode || null,
+              brand: scanned.brand || null,
+              image_url: scanned.image_url || null,
+              product_id: scanned.product_id || null
+            });
+            setScanned(null);
+            setTab('despensa');
+          }} />
       )}
     </>
   );
@@ -2330,6 +3179,9 @@ function CartView({ householdId, userId, store, onBack }) {
   const [cartScannerOpen, setCartScannerOpen] = useState(false);
   const [scanPrefill, setScanPrefill] = useState(null); // datos del escaneo para abrir AddDirectCartItemModal si OFF no encontró nombre
   const [cartToast, setCartToast] = useState(null);
+  const [scanned, setScanned] = useState(null);        // producto crudo del escáner
+  const [intel, setIntel] = useState(null);            // veredicto de scan_intel
+  const [intelLoading, setIntelLoading] = useState(false);
 
   const showCartToast = (msg) => {
     setCartToast(msg);
@@ -2344,49 +3196,49 @@ function CartView({ householdId, userId, store, onBack }) {
     addCartItem({ pantry_item_id: p.id, product_name: p.name, quantity: 1 });
   };
 
-  // Handler del escáner desde CartView (frente al anaquel)
-  // - Si el producto matchea pantry (por product_id o nombre laxo) → al carrito vinculado
-  // - Si OFF tiene el nombre pero no está en pantry → al carrito como item directo (trigger creará pantry al cerrar)
-  // - Si OFF no tiene nombre tampoco → abrir AddDirectCartItemModal pre-llenado con barcode
+  // Handler del escáner dentro de una tienda — el momento de la verdad.
+  // Antes esto agregaba al carrito de una y no decía nada. Ahora abre el
+  // veredicto: qué es, si ya lo tengo, a cuánto lo he visto en cada tienda y
+  // si ESTE anaquel conviene. Desde ahí decido: anotar el precio, echarlo al
+  // carrito (ya valorizado), o nada. Un toque más, pero con información.
   const handleCartScan = async (scannedProduct) => {
     setCartScannerOpen(false);
-    const { barcode, product_id, name, brand, image_url } = scannedProduct;
+    if (!scannedProduct.barcode) {
+      setScanPrefill({ barcode: null, name: scannedProduct.name || '' });
+      setShowAddDirect(true);
+      return;
+    }
+    setScanned(scannedProduct);
+    setIntel(null);
+    await runCartIntel(scannedProduct.barcode);
+  };
 
-    // Match 1: por product_id
-    let existing = product_id ? pantryItems.find(i => i.product_id === product_id) : null;
-    // Match 2 (fallback): por nombre laxo
-    if (!existing && name) {
-      const needle = name.toLowerCase();
-      existing = pantryItems.find(i => {
-        const n = (i.name || '').toLowerCase();
-        return n === needle || n.includes(needle) || needle.includes(n);
+  const runCartIntel = async (barcode) => {
+    setIntelLoading(true);
+    const data = await fetchScanIntel(householdId, barcode, store.id);
+    setIntel(data);
+    setIntelLoading(false);
+  };
+
+  // Echar al carrito desde el veredicto del escaneo, con el precio ya puesto
+  // si lo capturé. Si el producto ya estaba en el carrito, suma cantidad.
+  const addScannedToCart = async ({ pantryItemId, productName, unitPrice }) => {
+    const already = pantryItemId ? cartItems.find(c => c.pantry_item_id === pantryItemId) : null;
+    if (already) {
+      const patch = { quantity: (already.quantity || 1) + 1 };
+      if (unitPrice != null) patch.unit_price = unitPrice;
+      await updateCartItem(already.id, patch);
+      showCartToast(`+1 · ${productName} (${(already.quantity || 1) + 1})`);
+    } else {
+      await addCartItem({
+        pantry_item_id: pantryItemId || null,
+        product_name: productName,
+        quantity: 1,
+        unit_price: unitPrice
       });
+      showCartToast(`+ ${productName} al carrito`);
     }
-
-    if (existing) {
-      // ¿Ya está en el carrito de esta tienda?
-      const already = cartItems.find(c => c.pantry_item_id === existing.id);
-      if (already) {
-        // +1 a la cantidad ya en carrito
-        await updateCartItem(already.id, { quantity: (already.quantity || 1) + 1 });
-        showCartToast(`+1 · ${existing.name} (${already.quantity + 1})`);
-        return;
-      }
-      await addCartItem({ pantry_item_id: existing.id, product_name: existing.name, quantity: 1 });
-      showCartToast(`+ ${existing.name} al carrito`);
-      return;
-    }
-
-    if (name) {
-      // No está en pantry pero OFF lo identificó → al carrito como item directo
-      await addCartItem({ pantry_item_id: null, product_name: name, quantity: 1 });
-      showCartToast(`+ ${name} (nuevo) al carrito`);
-      return;
-    }
-
-    // OFF no encontró nombre: abrir modal con barcode pre-llenado para que Roy escriba el nombre
-    setScanPrefill({ barcode, name: '' });
-    setShowAddDirect(true);
+    setScanned(null); setIntel(null);
   };
 
   const total = cartItems.reduce((s, it) => s + parseFloat(it.total_price || 0), 0);
@@ -2399,6 +3251,21 @@ function CartView({ householdId, userId, store, onBack }) {
       reloadPantry(); // actualizado en BD por trigger
       onBack();
     }
+  };
+
+  // Descartar un carrito sin comprarlo. Antes no existía: los carritos abiertos
+  // se quedaban abiertos para siempre y bloqueaban a sus productos de volver a
+  // aparecer como pendientes. La BD ya soportaba el estado 'cancelled'.
+  const handleDiscard = async () => {
+    if (!cart) return;
+    if (!confirm(`¿Descartar el carrito de ${store.name}?\n\nSus ${cartItems.length} ${cartItems.length === 1 ? 'producto vuelve' : 'productos vuelven'} a la lista de pendientes. No se registra ninguna compra ni precio.`)) return;
+    const { error } = await sb.from('shopping_carts')
+      .update({ status: 'cancelled', closed_by: userId, closed_at: new Date().toISOString() })
+      .eq('id', cart.id);
+    if (error) { alert('No pude descartar el carrito: ' + error.message); return; }
+    showCartToast('Carrito descartado');
+    await reloadCart();
+    onBack();
   };
 
   return (
@@ -2483,8 +3350,20 @@ function CartView({ householdId, userId, store, onBack }) {
         </div>
       )}
 
-      {/* FAB del escáner — frente al anaquel: escaneo va directo al carrito */}
-      <button className="pantry-fab pantry-fab-scan cart-scan-fab" onClick={() => setCartScannerOpen(true)} aria-label="Escanear producto al carrito">📷</button>
+      {/* Descartar: para el carrito que se armó y al final no se compró */}
+      {cart && (
+        <div style={{padding: '0 16px 26px'}}>
+          <button onClick={handleDiscard}
+            style={{width:'100%', background:'transparent', border:'1px solid #FFCDD2', color:'var(--danger)',
+                    padding:'12px', borderRadius:12, fontFamily:'var(--font-body)', fontSize:13.5,
+                    fontWeight:600, cursor:'pointer'}}>
+            Descartar este carrito
+          </button>
+        </div>
+      )}
+
+      {/* FAB del escáner — frente al anaquel: abre el veredicto de precio */}
+      <button className="pantry-fab pantry-fab-scan cart-scan-fab" onClick={() => setCartScannerOpen(true)} aria-label="Escanear producto">📷</button>
 
       {saving && <div className="saving-toast">Guardando…</div>}
       {cartToast && <div className="saving-toast" style={{background:'var(--state-active-bg, #E8F5E9)', color:'var(--state-active-text, #2E7D32)', fontWeight:600}}>{cartToast}</div>}
@@ -2495,6 +3374,30 @@ function CartView({ householdId, userId, store, onBack }) {
           stores={[]}
           onClose={() => setCartScannerOpen(false)}
           onProductScanned={handleCartScan} />
+      )}
+
+      {scanned && (
+        <ScanIntelModal
+          intel={intel}
+          scanned={scanned}
+          householdId={householdId}
+          store={store}
+          loading={intelLoading}
+          onToast={showCartToast}
+          onRefresh={() => runCartIntel(scanned.barcode)}
+          onPantryChanged={reloadPantry}
+          onAddToCart={addScannedToCart}
+          onClose={() => { setScanned(null); setIntel(null); reloadPantry(); }}
+          onCreateInPantry={() => {
+            // Sin pasar por la despensa: va al carrito y el trigger de cierre
+            // lo crea en la despensa automáticamente.
+            setScanPrefill({
+              barcode: scanned.barcode || null,
+              name: intel?.product?.name || scanned.name || ''
+            });
+            setScanned(null); setIntel(null);
+            setShowAddDirect(true);
+          }} />
       )}
 
       {showAddDirect && (
@@ -2942,7 +3845,7 @@ function ScannerModal({ stores, onClose, onProductScanned, pantryMode = false })
   const [errorMsg, setErrorMsg] = useState(null);
   const [readProgress, setReadProgress] = useState(null); // { code, count, total } feedback al usuario
 
-  const CONFIRM_COUNT = 3; // mismo código N veces seguidas antes de aceptar
+  const CONFIRM_COUNT = 4; // scanner v2: 4 lecturas iguales seguidas (3 dejaba pasar lecturas erradas)
   const supported = typeof window !== 'undefined' && 'BarcodeDetector' in window;
 
   const cleanup = () => {
@@ -2987,6 +3890,17 @@ function ScannerModal({ stores, onClose, onProductScanned, pantryMode = false })
           await videoRef.current.play().catch(() => {});
         }
         setCameraState('active');
+
+        // scanner v2: Android ignora focusMode dentro de getUserMedia; hay que
+        // aplicarlo sobre el track ya abierto. Un poco de zoom ayuda con EAN chicos.
+        try {
+          const track = stream.getVideoTracks()[0];
+          const caps = track && track.getCapabilities ? track.getCapabilities() : {};
+          const adv = {};
+          if (caps.focusMode && caps.focusMode.includes('continuous')) adv.focusMode = 'continuous';
+          if (caps.zoom && typeof caps.zoom.max === 'number') adv.zoom = Math.min(caps.zoom.max, Math.max(caps.zoom.min || 1, 1.5));
+          if (Object.keys(adv).length) await track.applyConstraints({ advanced: [adv] });
+        } catch (e) { console.warn('[Scanner] applyConstraints:', e); }
 
         // Loop de detección a ~5fps con CONFIRMACIÓN MÚLTIPLE.
         // El BarcodeDetector a veces lee mal en frames borrosos/con reflejos.
@@ -3083,6 +3997,7 @@ function ScannerModal({ stores, onClose, onProductScanned, pantryMode = false })
         <div className="modal-handle"></div>
         <div className="modal-head">
           <h2>📷 Escanear producto</h2>
+          <div className="scanner-version">scanner v2</div>
           <div className="sub">{manualMode || !supported ? 'Ingresa el código manualmente' : 'Apunta al código de barras del producto'}</div>
         </div>
 
@@ -3238,39 +4153,32 @@ function StoreLogo({ store, size = 44 }) {
   );
 }
 
-function PantryTab({ householdId }) {
-  const { items, loading, saving, addItem, updateState, updateQuantities, updateCategory, updateMeta, updateName, removeItem, acceptSuggestion, dismissSuggestion, fetchPriceHistory } = usePantry(householdId);
+// El escáner ya no vive aquí: subió al nivel de Compras para ser acceso
+// directo desde cualquier pestaña. Esta pestaña recibe de arriba el producto
+// a crear (externalPrefill) cuando el escaneo dice "no está en tu despensa",
+// y una llave (reloadKey) que la obliga a recargarse tras un consumo.
+function PantryTab({ householdId, pantry, list = null, externalPrefill = null, onPrefillConsumed, reloadKey = 0 }) {
+  const { items, loading, saving, reload: reloadPantry, addItem, updateState, updateQuantities, updateCategory, updateMeta, updateName, removeItem, acceptSuggestion, dismissSuggestion, fetchPriceHistory } = pantry;
   const [openItem, setOpenItem] = useState(null);
   const [addOpen, setAddOpen] = useState(false);
   const [activeCat, setActiveCat] = useState('all'); // 'all' o id de categoría
-  const [scannerOpen, setScannerOpen] = useState(false);
-  const [scanPrefill, setScanPrefill] = useState(null); // { name } cuando hay producto pre-llenado del escáner
+  const [scanPrefill, setScanPrefill] = useState(null); // producto pre-llenado del escáner
   const [pantryToast, setPantryToast] = useState(null); // mensaje breve "+1 en reserva: X"
 
-  const [scanResult, setScanResult] = useState(null); // { scanned, match } cuando se abre modal de consulta tras escaneo
+  // Recargar cuando el escáner global registró un consumo
+  useEffect(() => { if (reloadKey > 0) reloadPantry(); }, [reloadKey]);
 
-  // Escáner en Pantry = HERRAMIENTA DE CONSULTA, no acción directa.
-  // Muestra si el producto está en pantry y en qué cantidades, con botón
-  // opcional para sumar +1 o crear nuevo. Útil para diferenciar variantes
-  // (atún en agua vs aceite, leche entera vs descremada).
-  const handleScannedProduct = async (scannedProduct) => {
-    setScannerOpen(false);
-    const { product_id, name } = scannedProduct;
-
-    // Match 1: por product_id (existe en pantry y ya tenía vinculado este producto)
-    let existing = product_id ? items.find(i => i.product_id === product_id) : null;
-
-    // Match 2 (fallback): por nombre laxo
-    if (!existing && name) {
-      const needle = name.toLowerCase();
-      existing = items.find(i => {
-        const n = (i.name || '').toLowerCase();
-        return n === needle || n.includes(needle) || needle.includes(n);
-      });
+  // Adoptar el producto que viene del escáner global
+  useEffect(() => {
+    if (externalPrefill) {
+      setScanPrefill(externalPrefill);
+      onPrefillConsumed && onPrefillConsumed();
     }
+  }, [externalPrefill]);
 
-    // SIEMPRE mostrar el modal de consulta (sin acción automática)
-    setScanResult({ scanned: scannedProduct, match: existing });
+  const showToast = (msg) => {
+    setPantryToast(msg);
+    setTimeout(() => setPantryToast(null), 2400);
   };
 
   // Tap rápido en el círculo: cicla estado conceptual (have→low→out→have)
@@ -3320,17 +4228,49 @@ function PantryTab({ householdId }) {
     );
   };
 
-  const renderRow = (item) => (
-    <div key={item.id} className={`pantry-row ${item.state}`} onClick={() => setOpenItem(item)}>
-      <button className="pantry-indicator-btn" onClick={e => cycleState(item.id, item.state, e)}>
-        <span className="dot"></span>
-      </button>
-      <div className="pantry-body">
-        <span className="pantry-name">{item.name}</span>
-        {compactLine(item)}
+  // "Abrí uno" / "Se acabó": cuando la reserva llega a 0 el backend lo pasa solo a la lista
+  const tap = async (item, mode, e) => {
+    e.stopPropagation();
+    const r = await consumePantryItem(item.id, mode);
+    if (!r?.success) {
+      showToast(r?.error === 'sin_reserva' ? 'No hay reserva de ' + item.name : r?.error === 'nada_en_uso' ? 'No hay ninguno abierto' : 'No se pudo guardar');
+      return;
+    }
+    reloadPantry(true);
+    if (r.added_to_list) { list && list.reload(); showToast('🛒 ' + item.name + ' → a la lista'); }
+    else showToast(mode === 'open_one' ? 'Abierto: ' + item.name : 'Anotado: ' + item.name);
+  };
+  const addToList = async (item, e) => {
+    e.stopPropagation();
+    if (!list) return;
+    const r = await list.add({ name: item.name, pantry_item_id: item.id, store_id: item.best_store_id || null, source: item.state === 'out' ? 'se_acabo' : 'manual' });
+    showToast(r.dup ? 'Ya estaba en la lista' : '🛒 ' + item.name + ' → a la lista');
+  };
+
+  const renderRow = (item) => {
+    const onList = list ? list.isOnList(item.id) : false;
+    return (
+      <div key={item.id} className={`pantry-row with-actions ${item.state}`} onClick={() => setOpenItem(item)}>
+        <button className="pantry-indicator-btn" onClick={e => cycleState(item.id, item.state, e)}>
+          <span className="dot"></span>
+        </button>
+        <div className="pantry-body">
+          <span className="pantry-name">{item.name}</span>
+          {compactLine(item)}
+        </div>
+        <div className="pantry-actions" onClick={e => e.stopPropagation()}>
+          {item.state === 'out' ? (
+            <button className="pa-btn list" disabled={onList} onClick={e => addToList(item, e)}>{onList ? '✓ En lista' : '+ Lista'}</button>
+          ) : (
+            <>
+              <button className="pa-btn open" disabled={!(item.quantity_in_stock > 0)} onClick={e => tap(item, 'open_one', e)}>Abrí uno</button>
+              <button className="pa-btn finish" disabled={!(item.quantity_in_use > 0)} onClick={e => tap(item, 'finish_one', e)}>Se acabó</button>
+            </>
+          )}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   if (loading) return <div className="empty" style={{padding:'40px 22px'}}>Cargando despensa…</div>;
 
@@ -3378,44 +4318,16 @@ function PantryTab({ householdId }) {
       )}
       {items.length > 0 && (
         <div style={{padding: '14px 22px 8px', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 12, color: 'var(--text-soft)', textAlign: 'center'}}>
-          Toca el círculo para cambiar estado · toca el producto para gestionar cantidades
+          «Abrí uno» saca una de la reserva · «Se acabó» la descuenta y, si no queda reserva, la pasa a la lista
         </div>
       )}
       <div className="tagline">El orden es elegante</div>
-      <button className="pantry-fab pantry-fab-scan" onClick={() => setScannerOpen(true)} aria-label="Escanear producto">📷</button>
-      <button className="pantry-fab" onClick={() => setAddOpen(true)} aria-label="Agregar producto manualmente">+</button>
+      {/* El botón 📷 vive ahora en ShoppingScreen (acceso directo global).
+          Aquí queda solo el "+" para agregar a mano, corrido a la izquierda
+          para no chocar con él. */}
+      <button className="pantry-fab pantry-fab-add" onClick={() => setAddOpen(true)} aria-label="Agregar producto manualmente">+</button>
       {saving && <div className="saving-toast">Guardando…</div>}
       {pantryToast && <div className="saving-toast" style={{background:'var(--state-active-bg)', color:'var(--state-active-text)'}}>{pantryToast}</div>}
-      {scannerOpen && (
-        <ScannerModal
-          pantryMode={true}
-          stores={[]}
-          onClose={() => setScannerOpen(false)}
-          onProductScanned={handleScannedProduct} />
-      )}
-      {scanResult && (
-        <ScanResultModal
-          scanned={scanResult.scanned}
-          match={scanResult.match}
-          onClose={() => setScanResult(null)}
-          onAddOne={async (matchItem) => {
-            const newStock = (matchItem.quantity_in_stock ?? 0) + 1;
-            await updateQuantities(matchItem.id, matchItem.quantity_in_use ?? 0, newStock);
-            setScanResult(null);
-            setPantryToast(`+1 en reserva · ${matchItem.name}`);
-            setTimeout(() => setPantryToast(null), 2200);
-          }}
-          onCreateNew={() => {
-            setScanPrefill({
-              name: scanResult.scanned.name || '',
-              barcode: scanResult.scanned.barcode || null,
-              brand: scanResult.scanned.brand || null,
-              image_url: scanResult.scanned.image_url || null,
-              product_id: scanResult.scanned.product_id || null
-            });
-            setScanResult(null);
-          }} />
-      )}
       {(addOpen || scanPrefill) && (
         <NewPantryItemModal
           initialName={scanPrefill?.name || ''}
@@ -3425,7 +4337,15 @@ function PantryTab({ householdId }) {
           initialBarcode={scanPrefill?.barcode || null}
           onClose={() => { setAddOpen(false); setScanPrefill(null); }}
           onAdd={async (payload) => {
-            await addItem(payload);
+            const created = await addItem(payload);
+            // Si vino del escáner, el código queda vinculado al producto nuevo
+            if (created && scanPrefill?.barcode && !created.product_id) {
+              await sb.rpc('link_barcode_to_pantry', {
+                p_pantry_item_id: created.id, p_barcode: scanPrefill.barcode,
+                p_name: created.name, p_brand: scanPrefill.brand || null, p_image_url: scanPrefill.image_url || null
+              });
+              reloadPantry(true);
+            }
             setAddOpen(false);
             setScanPrefill(null);
           }} />
@@ -3537,19 +4457,100 @@ function NewPantryItemModal({ onClose, onAdd, initialName = '', initialBrand = n
   );
 }
 
-// Modal de consulta tras escanear desde el Pantry.
-// Muestra info del producto escaneado + si está o no en pantry + cantidades.
-// Si está: botón "+1 en reserva" (Roy decide). Si no: botón "Agregar al pantry".
-// La idea es validar si tengo el producto antes de agregarlo, especialmente
-// útil para diferenciar variantes (atún en agua vs aceite, etc).
-function ScanResultModal({ scanned, match, onAddOne, onCreateNew, onClose }) {
-  const { barcode, name, brand, image_url } = scanned;
-  const stateLabel = match ? (
-    match.state === 'have' ? 'Tienes' :
-    match.state === 'low' ? 'Por acabarse' :
-    match.state === 'out' ? 'Se acabó' : '—'
-  ) : null;
-  const stateClass = match ? `state-pill state-${match.state}` : '';
+// ═══════════════════════════════════════════════════════════════════════════
+// ScanIntelModal — la respuesta completa frente al anaquel.
+//
+// Un solo escaneo contesta cuatro preguntas:
+//   1. ¿Qué es?              → nombre, marca, foto (Open Facts)
+//   2. ¿Ya lo tengo?         → cantidades reales en la despensa
+//   3. ¿Dónde conviene?      → mis precios por tienda + veredicto
+//   4. ¿A cuánto está HOY?   → captura del precio del anaquel, compre o no
+//
+// El punto 4 es el motor: sin él la comparación nunca se llena. Cada precio
+// capturado alimenta el veredicto de la próxima vez, y de paso vincula el
+// código de barras al producto de la despensa (arregla los huérfanos solos).
+// ═══════════════════════════════════════════════════════════════════════════
+function ScanIntelModal({
+  intel, scanned, householdId, store = null, loading = false,
+  stores = null, onPickStore = null, onOpenStoreFromScan = null,
+  onClose, onRefresh, onAddToCart, onCreateInPantry, onPantryChanged, onToast
+}) {
+  const product   = intel?.product || null;
+  const item      = intel?.pantry_item || null;
+  const prices    = intel?.prices || [];
+  const best      = intel?.best || null;
+  const here      = intel?.here || null;
+  const verdict   = intel?.verdict || 'sin_datos';
+  const vui       = VERDICT_UI[verdict] || VERDICT_UI.sin_datos;
+
+  // Nombre canónico para guardar precios (debe coincidir con el del catálogo
+  // para que el backend pueda cruzar precios cuando aún no hay item en despensa)
+  const productName = product?.name || scanned?.name || item?.name || 'Sin nombre';
+  const displayName = item?.name || productName;
+  const barcode     = scanned?.barcode || product?.barcode || null;
+  const imageUrl    = product?.image_url || scanned?.image_url || null;
+  const brand       = product?.brand || scanned?.brand || null;
+
+  const [price, setPrice]     = useState('');
+  const [savingPrice, setSP]  = useState(false);
+  const [busyMode, setBusy]   = useState(null);
+  const [qty, setQty]         = useState({ use: 0, stock: 0, state: null });
+
+  // Sincronizar cantidades locales cuando llega/cambia el intel
+  useEffect(() => {
+    if (item) setQty({ use: item.quantity_in_use ?? 0, stock: item.quantity_in_stock ?? 0, state: item.state });
+    else setQty({ use: 0, stock: 0, state: null });
+  }, [item?.id, item?.quantity_in_use, item?.quantity_in_stock]);
+
+  const parsedPrice = parseFloat(price);
+  const priceValid  = !isNaN(parsedPrice) && parsedPrice > 0;
+
+  const handleSavePrice = async () => {
+    if (!priceValid || !store) return;
+    setSP(true);
+    const res = await saveObservedPrice({
+      householdId,
+      storeId: store.id,
+      productName,
+      unitPrice: parsedPrice,
+      pantryItemId: item?.id || null,
+      productId: product?.id || null
+    });
+    setSP(false);
+    if (!res?.success) { onToast && onToast('✗ ' + (res?.error || 'No pude guardar el precio'), 'danger'); return; }
+    onToast && onToast(`✓ $${parsedPrice.toFixed(2)} registrado en ${store.name}`);
+    onRefresh && onRefresh();   // el veredicto se recalcula en vivo
+  };
+
+  const handleConsume = async (mode) => {
+    if (!item) return;
+    setBusy(mode);
+    const res = await consumePantryItem(item.id, mode);
+    setBusy(null);
+    if (!res?.success) {
+      const msgs = { sin_reserva: 'No tienes unidades en reserva', nada_en_uso: 'No tienes ninguna abierta' };
+      onToast && onToast('✗ ' + (msgs[res?.error] || res?.error || 'No pude actualizar'), 'danger');
+      return;
+    }
+    setQty({ use: res.quantity_in_use, stock: res.quantity_in_stock, state: res.state });
+    const label = { open_one: 'Abriste una', finish_one: 'Se acabó una', add_one: '+1 en reserva' }[mode];
+    onToast && onToast(`✓ ${label} · ${displayName}`);
+    onPantryChanged && onPantryChanged();
+  };
+
+  const stateLabel = { have: 'Tienes', low: 'Por acabarse', out: 'Se acabó' }[qty.state] || '—';
+
+  // Subtítulo del veredicto: la frase que explica el número grande
+  let vSub = '';
+  if (verdict === 'aqui_conviene')       vSub = `Tu mejor precio registrado es justo aquí, en ${store?.name}.`;
+  else if (verdict === 'mas_barato_en_otra') vSub = `Aquí lo has visto a $${here?.price != null ? parseFloat(here.price).toFixed(2) : '—'}.`;
+  else if (verdict === 'sin_precio_aqui')    vSub = `No tienes precios de este producto en ${store?.name}. Captúralo abajo y lo sabrás la próxima vez.`;
+  else if (verdict === 'solo_referencia')    vSub = (stores && onPickStore)
+      ? 'Toca arriba la tienda donde estás y te digo si este anaquel conviene.'
+      : 'Entra a la tienda desde Compras para saber si el precio de aquí conviene.';
+  else if (verdict === 'sin_datos')          vSub = store
+      ? 'Este es el primer precio que registras de este producto. Con dos tiendas ya puedo compararte.'
+      : 'Nunca has registrado un precio de esto. Escanéalo dentro de una tienda para empezar.';
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -3557,54 +4558,187 @@ function ScanResultModal({ scanned, match, onAddOne, onCreateNew, onClose }) {
         <button className="modal-close" onClick={onClose}>✕</button>
         <div className="modal-handle"></div>
         <div className="modal-head">
-          <h2>📷 Producto escaneado</h2>
-          <div className="sub">{name ? 'Identificado' : 'Código sin nombre registrado'}</div>
+          <h2>📷 {store ? store.name : 'Producto escaneado'}</h2>
+          <div className="sub">{store ? 'Frente al anaquel' : 'Consulta de despensa'}</div>
         </div>
 
-        {/* Hero del producto escaneado */}
+        {/* 1. Qué es */}
         <div className="scan-result-hero">
-          {image_url && (
-            <img src={image_url} alt="" className="scan-result-img" onError={(e) => { e.target.style.display = 'none'; }} />
-          )}
+          {imageUrl && <img src={imageUrl} alt="" className="scan-result-img" onError={(e) => { e.target.style.display = 'none'; }} />}
           <div className="scan-result-body">
-            <div className="scan-result-name">{name || 'Sin nombre'}</div>
+            <div className="scan-result-name">{displayName}</div>
             {brand && <div className="scan-result-brand">{brand}</div>}
-            <div className="scan-result-bc">{barcode}</div>
+            {barcode && <div className="scan-result-bc">{barcode}</div>}
           </div>
         </div>
 
-        {/* Estado en pantry */}
-        {match ? (
-          <div className="scan-result-found">
-            <div className="srf-head">✓ Lo tienes en el pantry</div>
-            <div className="srf-name">{match.name}</div>
-            <div className="srf-quantities">
-              <div className="srf-qty-block">
-                <div className="srf-num">{match.quantity_in_use ?? 0}</div>
-                <div className="srf-lbl">en uso</div>
-              </div>
-              <div className="srf-qty-block">
-                <div className="srf-num">{match.quantity_in_stock ?? 0}</div>
-                <div className="srf-lbl">en reserva</div>
-              </div>
-              <div className="srf-qty-block">
-                <div className={stateClass}>{stateLabel}</div>
-              </div>
-            </div>
-            <div className="modal-actions" style={{paddingTop:6}}>
-              <button className="btn-secondary" onClick={onClose}>Solo consulta</button>
-              <button className="btn-primary-modal" onClick={() => onAddOne(match)}>+1 en reserva</button>
+        {/* ¿Dónde estás? — solo cuando el escaneo viene del acceso directo.
+            Sin tienda no hay veredicto de precio posible, así que basta un
+            toque para decírselo. "En casa" = consulta pura + consumo. */}
+        {stores && stores.length > 0 && onPickStore && (
+          <div className="where-block">
+            <div className="where-label">¿Dónde estás?</div>
+            <div className="where-chips">
+              <button className={'where-chip home' + (!store ? ' active' : '')}
+                      onClick={() => onPickStore(null)}>🏠 En casa</button>
+              {stores.map(s => (
+                <button key={s.id}
+                        className={'where-chip' + (store && store.id === s.id ? ' active' : '')}
+                        onClick={() => onPickStore(s)}>
+                  <StoreLogo store={s} size={22} />
+                  {s.name}
+                </button>
+              ))}
             </div>
           </div>
-        ) : (
-          <div className="scan-result-notfound">
-            <div className="srnf-head">No está en tu pantry</div>
-            <div className="srnf-sub">Útil cuando hay variantes parecidas (atún en agua vs en aceite). Si querés agregarlo ahora, te abro el formulario.</div>
-            <div className="modal-actions" style={{paddingTop:6}}>
+        )}
+
+        {loading && (
+          <div className="empty" style={{padding: '20px'}}>Consultando tus precios…</div>
+        )}
+
+        {!loading && (
+          <>
+            {/* 2. Dónde conviene — el veredicto */}
+            <div className={'verdict-card ' + vui.tone}>
+              <div className="vc-head">
+                <span className="vc-emoji">{vui.emoji}</span>
+                <div style={{flex: 1, minWidth: 0}}>
+                  <div className="vc-title">{vui.title}</div>
+                  <div className="vc-sub">{vSub}</div>
+                </div>
+              </div>
+              {best && (
+                <>
+                  <div className="vc-hero">
+                    <span className="vc-price">${parseFloat(best.price).toFixed(2)}</span>
+                    <span className="vc-where">{best.store_name}</span>
+                    <span className="vc-when">· {fmtAgo(best.at)}</span>
+                  </div>
+                  {verdict === 'mas_barato_en_otra' && intel?.savings != null && (
+                    <div className="vc-savings">
+                      Ahorras ${parseFloat(intel.savings).toFixed(2)} por unidad comprándolo en {best.store_name}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+
+            {/* Tabla comparativa por tienda */}
+            {prices.length > 0 && (
+              <div className="price-table">
+                <div className="pt-label">Tus precios · últimos 6 meses</div>
+                {prices.map(p => (
+                  <div key={p.store_id}
+                       className={'pt-row' + (best && p.store_id === best.store_id ? ' is-best' : '') + (store && p.store_id === store.id ? ' is-here' : '')}>
+                    <StoreLogo store={{ name: p.store_name, logo_class: p.logo_class, initial: p.initial }} size={26} />
+                    <div className="pt-store">{p.store_name}</div>
+                    {store && p.store_id === store.id && <span className="pt-tag">Aquí</span>}
+                    <div className="pt-price">${parseFloat(p.min_price).toFixed(2)}</div>
+                    <div className="pt-when">{fmtAgo(p.last_at)}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* 3. Capturar el precio del anaquel — solo dentro de una tienda */}
+            {store && (
+              <div className="capture-block">
+                <div className="cb-label">¿A cuánto está aquí hoy?</div>
+                <div className="cb-hint">
+                  No hace falta comprarlo. Cada precio que anotas mejora la recomendación de la próxima vez.
+                </div>
+                <div className="cb-row">
+                  <div className="input-with-prefix">
+                    <span className="prefix">$</span>
+                    <input type="number" inputMode="decimal" className="text-input"
+                           placeholder="0.00" value={price}
+                           onChange={e => setPrice(e.target.value)} />
+                  </div>
+                  <button className="cb-save" onClick={handleSavePrice} disabled={!priceValid || savingPrice}>
+                    {savingPrice ? '…' : 'Anotar'}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* 4. Estado en la despensa + consumo */}
+            {item ? (
+              <div className="pantry-state-card">
+                <div className="psc-top">
+                  <span className={'dot'} style={{
+                    width: 12, height: 12, borderRadius: '50%', flexShrink: 0,
+                    background: qty.state === 'have' ? 'var(--state-completed-text)'
+                              : qty.state === 'low' ? 'var(--state-pending-text)'
+                              : 'var(--state-overdue-text)'
+                  }}></span>
+                  <div className="psc-name">En tu despensa · {stateLabel}</div>
+                </div>
+                <div className="psc-qty">
+                  <div className="psc-block">
+                    <div className="psc-num">{qty.use}</div>
+                    <div className="psc-lbl">abiertas</div>
+                  </div>
+                  <div className="psc-block">
+                    <div className="psc-num">{qty.stock}</div>
+                    <div className="psc-lbl">en reserva</div>
+                  </div>
+                </div>
+                <div className="consume-actions">
+                  <button className="consume-btn" onClick={() => handleConsume('open_one')}
+                          disabled={qty.stock === 0 || busyMode !== null}>
+                    <span className="cb-emoji">📤</span>
+                    {busyMode === 'open_one' ? '…' : 'Abrí una'}
+                  </button>
+                  <button className="consume-btn" onClick={() => handleConsume('finish_one')}
+                          disabled={qty.use === 0 || busyMode !== null}>
+                    <span className="cb-emoji">🗑️</span>
+                    {busyMode === 'finish_one' ? '…' : 'Se acabó'}
+                  </button>
+                  <button className="consume-btn" onClick={() => handleConsume('add_one')}
+                          disabled={busyMode !== null}>
+                    <span className="cb-emoji">➕</span>
+                    {busyMode === 'add_one' ? '…' : '+1 reserva'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="scan-result-notfound">
+                <div className="srnf-head">No está en tu despensa</div>
+                <div className="srnf-sub">
+                  Útil para distinguir variantes parecidas (atún en agua vs. en aceite).
+                  Si lo agregas, la app empieza a llevarle la cuenta y el historial de precios.
+                </div>
+                <button className="btn-primary-modal" onClick={onCreateInPantry} style={{width: '100%'}}>
+                  + Agregar a la despensa
+                </button>
+              </div>
+            )}
+
+            {/* Acción principal según el contexto */}
+            <div className="modal-actions">
               <button className="btn-secondary" onClick={onClose}>Cerrar</button>
-              <button className="btn-primary-modal" onClick={onCreateNew}>+ Agregar al pantry</button>
+              {store && onAddToCart && (
+                <button className="btn-primary-modal" onClick={() => onAddToCart({
+                  pantryItemId: item?.id || null,
+                  productName: displayName,
+                  unitPrice: priceValid ? parsedPrice : null
+                })}>
+                  🛒 Al carrito{priceValid ? ` · $${parsedPrice.toFixed(2)}` : ''}
+                </button>
+              )}
+              {store && !onAddToCart && onOpenStoreFromScan && (
+                <button className="btn-primary-modal" onClick={() => onOpenStoreFromScan(store)}>
+                  🛒 Abrir {store.name}
+                </button>
+              )}
             </div>
-          </div>
+            {store && onAddToCart && (
+              <div style={{padding: '4px 22px 0', fontSize: 11, color: 'var(--text-soft)', fontStyle: 'italic', textAlign: 'center', lineHeight: 1.4}}>
+                Si escribes el precio arriba, va al carrito ya valorizado — no tendrás que teclearlo en la caja.
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
@@ -4044,7 +5178,7 @@ function MembersSection({ session, member, household, onShowToast }) {
   };
 
   const handleWhatsApp = () => {
-    const text = `Te invito a unirte a "${household.name}" en CLP (Calendario de Limpieza Programada).\n\nÁbrelo aquí: ${inviteUrl}\n\nSi no tienes la app, primero inicia sesión en Chrome para que funcione bien.`;
+    const text = `Te invito a unirte a "${household.name}" en Mi Carrito (nuestra despensa compartida).\n\nÁbrelo aquí: ${inviteUrl}\n\nSi no tienes la app, primero inicia sesión en Chrome para que funcione bien.`;
     const wa = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(wa, '_blank');
   };
@@ -4264,7 +5398,7 @@ function ProfileScreen({ session, member, household, onLogout, onShowToast, onSw
       <div className="pr-section">
         <div className="pr-section-title">ℹ️ Sobre la app</div>
         <div className="pr-list">
-          <div className="pr-row"><div className="pr-ic">📖</div><div className="pr-body"><div className="pr-label">Cómo usar CLP</div></div><span className="pr-chev">›</span></div>
+          <div className="pr-row"><div className="pr-ic">📖</div><div className="pr-body"><div className="pr-label">Cómo usar Mi Carrito</div></div><span className="pr-chev">›</span></div>
           <div className="pr-row"><div className="pr-ic">💬</div><div className="pr-body"><div className="pr-label">Enviar feedback</div></div><span className="pr-chev">›</span></div>
         </div>
       </div>
@@ -4280,7 +5414,7 @@ function ProfileScreen({ session, member, household, onLogout, onShowToast, onSw
       </div>
 
       <div className="app-info">
-        <div className="version">CLP v1.2 — Capa 3</div>
+        <div className="version">{APP_VERSION}</div>
         <div>South Australia · 2026</div>
       </div>
     </>
