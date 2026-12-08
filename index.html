@@ -2432,7 +2432,7 @@ function TaskDetailScreen({ task, onBack }) {
 // (tachar en vivo entre teléfonos) y la casa (el ticket alimenta precios y
 // gastos). Los precios de HOY los da Zyft; esta app cuida lo que hay en casa.
 // ═══════════════════════════════════════════════════════════════════════════
-const APP_VERSION = 'Mi Carrito v2.3 — Botón a Zyft';
+const APP_VERSION = 'Mi Carrito v2.4 — Escáner más rápido';
 
 function normName(s) {
   return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -3972,7 +3972,12 @@ function ScannerModal({ stores, onClose, onProductScanned, pantryMode = false })
   const [errorMsg, setErrorMsg] = useState(null);
   const [readProgress, setReadProgress] = useState(null); // { code, count, total } feedback al usuario
 
-  const CONFIRM_COUNT = 4; // scanner v2: 4 lecturas iguales seguidas (3 dejaba pasar lecturas erradas)
+  // scanner v3: votación. Se confirma cuando el mismo código (con checksum válido)
+  // sale VOTES_NEEDED veces entre las últimas WINDOW lecturas válidas. Los frames
+  // borrosos o sin código ya NO borran el progreso (antes 2/4 volvía a 0/4).
+  const CONFIRM_COUNT = 3;
+  const WINDOW = 6;
+  const STALE_MS = 2000; // si pasan 2 s sin lecturas válidas, empezamos de cero
   const supported = typeof window !== 'undefined' && 'BarcodeDetector' in window;
 
   const cleanup = () => {
@@ -4033,43 +4038,40 @@ function ScannerModal({ stores, onClose, onProductScanned, pantryMode = false })
         // El BarcodeDetector a veces lee mal en frames borrosos/con reflejos.
         // Para evitar leer un código incorrecto y darlo por bueno, exigimos:
         //   1) checksum válido (EAN-13/EAN-8/UPC-A)
-        //   2) el mismo código leído CONFIRM_COUNT veces consecutivas
-        intervalId = setInterval(async () => {
-          if (cancelled || detectedRef.current || !videoRef.current || !detectorRef.current) return;
+        //   2) el mismo código leído CONFIRM_COUNT veces entre las últimas WINDOW lecturas válidas
+        let lastValidAt = 0;
+        const tick = async () => {
+          if (cancelled || detectedRef.current) return;
           try {
-            const codes = await detectorRef.current.detect(videoRef.current);
-            if (!codes || codes.length === 0) return;
-
-            // 1. Elegir la PRIMERA lectura con checksum válido del frame
-            //    (antes se tomaba codes[0] a ciegas: podía ser un código
-            //    vecino o una lectura corrupta que reseteaba el buffer)
-            const valid = codes.find(c => c.rawValue && isLikelyValidBarcode(c.rawValue));
-            if (!valid) {
-              bufferRef.current = []; // reset
-              setReadProgress(null);
-              return;
-            }
-            const barcode = valid.rawValue;
-
-            // 2. Agregar al buffer y conservar solo las últimas N
-            bufferRef.current.push(barcode);
-            if (bufferRef.current.length > CONFIRM_COUNT) bufferRef.current.shift();
-
-            // 3. Contar cuántas detecciones recientes coinciden con la actual
-            const matching = bufferRef.current.filter(b => b === barcode).length;
-            setReadProgress({ code: barcode, count: matching, total: CONFIRM_COUNT });
-
-            // 4. Confirmar solo si TODAS las últimas N son iguales
-            if (bufferRef.current.length === CONFIRM_COUNT &&
-                bufferRef.current.every(b => b === barcode)) {
-              detectedRef.current = true;
-              if (navigator.vibrate) navigator.vibrate(80);
-              handleBarcodeFound(barcode);
+            if (videoRef.current && detectorRef.current && videoRef.current.readyState >= 2) {
+              const codes = await detectorRef.current.detect(videoRef.current);
+              const valid = (codes || []).find(c => c.rawValue && isLikelyValidBarcode(c.rawValue));
+              const now = Date.now();
+              if (!valid) {
+                // Frame borroso o sin código: no se pierde lo avanzado, salvo que ya sea viejo
+                if (lastValidAt && now - lastValidAt > STALE_MS) { bufferRef.current = []; lastValidAt = 0; setReadProgress(null); }
+              } else {
+                const barcode = valid.rawValue;
+                lastValidAt = now;
+                bufferRef.current.push(barcode);
+                if (bufferRef.current.length > WINDOW) bufferRef.current.shift();
+                const votes = bufferRef.current.filter(b => b === barcode).length;
+                setReadProgress({ code: barcode, count: Math.min(votes, CONFIRM_COUNT), total: CONFIRM_COUNT });
+                if (votes >= CONFIRM_COUNT) {
+                  detectedRef.current = true;
+                  if (navigator.vibrate) navigator.vibrate(80);
+                  handleBarcodeFound(barcode);
+                  return;
+                }
+              }
             }
           } catch (e) {
             // detección puede fallar en frames específicos; ignoramos silenciosamente
           }
-        }, 200);
+          // Siguiente intento apenas termina el anterior (sin solaparse), ~8 por segundo
+          if (!cancelled && !detectedRef.current) intervalId = setTimeout(tick, 120);
+        };
+        tick();
       } catch (err) {
         console.error('[Scanner] camera error:', err);
         if (cancelled) return;
@@ -4080,7 +4082,7 @@ function ScannerModal({ stores, onClose, onProductScanned, pantryMode = false })
 
     return () => {
       cancelled = true;
-      if (intervalId) clearInterval(intervalId);
+      if (intervalId) { clearInterval(intervalId); clearTimeout(intervalId); }
       cleanup();
     };
   }, [manualMode, supported]);
@@ -4124,7 +4126,7 @@ function ScannerModal({ stores, onClose, onProductScanned, pantryMode = false })
         <div className="modal-handle"></div>
         <div className="modal-head">
           <h2>🔍 Consultar producto</h2>
-          <div className="scanner-version">scanner v2</div>
+          <div className="scanner-version">scanner v3</div>
           <div className="sub">{manualMode || !supported ? 'Ingresa el código manualmente' : 'Apunta al código de barras del producto'}</div>
         </div>
 
