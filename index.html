@@ -964,6 +964,51 @@ body { font-family: var(--font-body); background: var(--bg); color: var(--text);
 .cycle-track { height: 12px; background: #EEECE7; border-radius: 100px; overflow: hidden; margin: 10px 0 8px; }
 .cycle-fill { height: 100%; background: var(--primary-dark); border-radius: 100px; }
 .cycle-foot { font-size: 12px; color: var(--text-soft); line-height: 1.45; }
+.pantry-search { margin: 12px 16px 4px; position: relative; }
+.pantry-search input { width: 100%; box-sizing: border-box; padding: 14px 44px 14px 16px; font-size: 16px; border: 1.5px solid var(--border); border-radius: 14px; background: white; font-family: var(--font-body); color: var(--text); }
+.pantry-search input:focus { outline: none; border-color: var(--primary-dark); }
+.pantry-search .ps-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: #EEECE7; width: 30px; height: 30px; border-radius: 50%; font-size: 14px; cursor: pointer; color: var(--text-soft); }
+.pantry-noresult { margin: 14px 16px; padding: 16px; background: white; border: 1px dashed var(--border); border-radius: 14px; text-align: center; }
+.pantry-noresult .pn-text { font-size: 14px; color: var(--text); margin-bottom: 12px; }
+.pantry-noresult .pn-actions { display: flex; flex-direction: column; gap: 8px; }
+.pantry-noresult button { padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+.pantry-noresult .pn-list { background: var(--primary-dark); color: white; border: none; }
+.pantry-noresult .pn-add { background: white; color: var(--primary-dark); border: 1.5px solid var(--primary-dark); }
+.pantry-have { font-size: 13px; color: var(--text-soft); margin-top: 2px; }
+.pantry-have strong { font-family: var(--font-tech); font-size: 15px; color: var(--text); }
+.pa-cart { border: none; background: var(--primary-dark); color: white; border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: var(--font-body); }
+.pa-cart.on { background: var(--state-completed-bg, #E8F5E9); color: var(--state-completed-text, #2E7D32); }
+.pa-cart:disabled { cursor: default; }
+.one-counter { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.one-counter button { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--border); background: white; font-size: 28px; color: var(--primary-dark); cursor: pointer; }
+.one-counter button:disabled { opacity: 0.35; }
+.one-counter .oc-val { font-family: var(--font-tech); font-size: 38px; font-weight: 700; min-width: 60px; text-align: center; color: var(--text); }
+.one-counter-hint { text-align: center; font-size: 12px; color: var(--text-soft); margin-top: 8px; }
+.budget-hero { background: linear-gradient(135deg, var(--primary-dark), #1976D2); color: white; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; }
+.budget-hero .bh-name { font-size: 13px; opacity: 0.85; font-weight: 600; letter-spacing: 0.3px; }
+.budget-hero .bh-left { font-family: var(--font-tech); font-size: 34px; font-weight: 700; margin-top: 2px; }
+.budget-hero .bh-left small { font-size: 15px; font-weight: 500; opacity: 0.85; }
+.budget-hero .bh-track { height: 10px; background: rgba(255,255,255,0.25); border-radius: 100px; overflow: hidden; margin: 10px 0 6px; }
+.budget-hero .bh-fill { height: 100%; background: white; border-radius: 100px; }
+.budget-hero .bh-foot { font-size: 12px; opacity: 0.85; }
+.budget-hero.over .bh-left { color: #FFCDD2; }
+.budget-left { font-family: var(--font-tech); font-size: 18px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.budget-left small { font-size: 12px; font-weight: 500; color: var(--text-soft); }
+.budget-card.over .budget-left { color: var(--state-overdue-text); }
+.budget-moved { color: var(--primary-dark); font-weight: 600; }
+.move-btn { width: 100%; margin: 4px 0 12px; padding: 13px; border-radius: 12px; border: 1.5px solid var(--primary-dark); background: white; color: var(--primary-dark); font-size: 15px; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+.move-step { margin: 0 16px 14px; }
+.move-step .ms-label { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.move-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.move-chip { padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); background: white; font-size: 14px; cursor: pointer; font-family: var(--font-body); color: var(--text); text-align: left; }
+.move-chip small { display: block; font-size: 11.5px; color: var(--text-soft); margin-top: 2px; }
+.move-chip.sel { border-color: var(--primary-dark); background: var(--primary-faint); }
+.move-chip:disabled { opacity: 0.35; }
+.move-amount { width: 100%; box-sizing: border-box; font-size: 26px; font-family: var(--font-tech); padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; text-align: center; }
+.move-log { margin: 0 0 12px; }
+.move-log-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-soft); padding: 6px 2px; border-bottom: 1px dashed var(--border); }
+.move-log-row span { flex: 1; }
+.move-log-row button { border: none; background: none; color: var(--danger); font-size: 12.5px; cursor: pointer; font-weight: 600; }
 .list-hint { font-size: 12px; color: var(--text-soft); text-align: center; padding: 6px 24px; font-style: italic; }
 .list-clear { display: block; width: calc(100% - 32px); margin: 8px 16px 0; padding: 13px; border-radius: 12px; border: 1px dashed var(--state-completed-text); background: var(--state-completed-bg); color: var(--state-completed-text); font-weight: 600; font-size: 14px; cursor: pointer; }
 .list-clear-confirm { margin: 8px 16px 0; padding: 12px; border-radius: 12px; background: white; border: 1px solid var(--border); font-size: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -1023,6 +1068,13 @@ body { font-family: var(--font-body); background: var(--bg); color: var(--text);
 .ticket-upload-btn { border: none; background: var(--primary-dark); color: white; border-radius: 12px; padding: 15px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(21,101,192,0.25); }
 .ticket-upload-btn:disabled { background: #CCC9C1; box-shadow: none; }
 .ticket-partida { border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 15px; font-family: var(--font-body); background: var(--bg); }
+.ticket-session { background: var(--primary-faint); border-radius: 12px; padding: 12px; }
+.ticket-session .ts-text { font-size: 14px; font-weight: 600; color: var(--text); text-align: center; margin-bottom: 10px; }
+.ticket-session .ts-actions { display: flex; gap: 8px; }
+.ticket-session button { flex: 1; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+.ticket-session .ts-more { background: var(--primary-dark); color: white; border: none; }
+.ticket-session .ts-done { background: white; color: var(--primary-dark); border: 1.5px solid var(--primary-dark); }
+.ticket-gallery-link { background: none; border: none; color: var(--primary-dark); font-size: 13px; text-decoration: underline; cursor: pointer; padding: 2px; font-family: var(--font-body); }
 .ticket-upload-hint { font-size: 12px; color: var(--text-soft); text-align: center; font-style: italic; }
 </style>
 
@@ -2439,7 +2491,7 @@ function TaskDetailScreen({ task, onBack }) {
 // (tachar en vivo entre teléfonos) y la casa (el ticket alimenta precios y
 // gastos). Los precios de HOY los da Zyft; esta app cuida lo que hay en casa.
 // ═══════════════════════════════════════════════════════════════════════════
-const APP_VERSION = 'Mi Carrito v2.5 — Días para el balance';
+const APP_VERSION = 'Mi Carrito v2.6 — Más simple para todos';
 
 function normName(s) {
   return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -2635,6 +2687,84 @@ function CycleBar({ budget }) {
   );
 }
 
+function BudgetHero({ line }) {
+  const spent = Number(line.spent || 0), amount = Number(line.amount || 0);
+  const left = amount - spent;
+  const pct = amount ? Math.min(100, (spent / amount) * 100) : 0;
+  return (
+    <div className={'budget-hero' + (left < 0 ? ' over' : '')}>
+      <div className="bh-name">{line.partida === line.name ? line.name : line.name.replace(/^Total\s+/i, '')}</div>
+      <div className="bh-left">{left < 0 ? <><small>te pasaste </small>{money(-left)}</> : <><small>quedan </small>{money(left)}</>}</div>
+      <div className="bh-track"><div className="bh-fill" style={{ width: pct + '%' }}></div></div>
+      <div className="bh-foot">Gastado {money(spent)} de {money(amount)} esta quincena</div>
+    </div>
+  );
+}
+
+// "Mover dinero": de una línea a otra dentro de la misma partida. El total no cambia.
+// Vale solo para la quincena en curso; el sábado siguiente cada línea vuelve a su monto normal.
+function MoveMoneyModal({ householdId, lines, onClose, onDone }) {
+  const [from, setFrom] = useState(null);
+  const [to, setTo] = useState(null);
+  const [amt, setAmt] = useState('');
+  const [busy, setBusy] = useState(false);
+  const left = (l) => Number(l.amount || 0) - Number(l.spent || 0);
+  const fromLine = lines.find(l => l.id === from);
+  const n = Math.round(parseFloat(String(amt).replace(',', '.')) * 100) / 100;
+  const max = fromLine ? Math.max(0, Math.round(left(fromLine) * 100) / 100) : 0;
+  const tooMuch = fromLine && n > max;
+  const ok = fromLine && to && n > 0 && !tooMuch;
+  const save = async () => {
+    if (!ok) return;
+    setBusy(true);
+    const { error } = await sb.from('budget_transfers').insert({
+      household_id: householdId, from_line_id: from, to_line_id: to, amount: n, period_start: fromLine.start_date
+    });
+    setBusy(false);
+    if (error) { alert('No pude mover el dinero: ' + error.message); return; }
+    onDone && onDone(`↔ ${money(n)} de ${fromLine.name} a ${lines.find(l => l.id === to)?.name}`);
+  };
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-sheet" onClick={e => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose}>✕</button>
+        <div className="modal-handle"></div>
+        <div className="modal-head"><h2>Mover dinero</h2><div className="sub">El total no cambia. Vale solo para esta quincena.</div></div>
+        <div className="move-step">
+          <div className="ms-label">1. ¿De dónde sale?</div>
+          <div className="move-chips">
+            {lines.map(l => (
+              <button key={l.id} className={'move-chip' + (from === l.id ? ' sel' : '')} onClick={() => { setFrom(l.id); if (to === l.id) setTo(null); }}>
+                {l.name}<small>quedan {money(left(l))}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="move-step">
+          <div className="ms-label">2. ¿A dónde va?</div>
+          <div className="move-chips">
+            {lines.map(l => (
+              <button key={l.id} disabled={l.id === from} className={'move-chip' + (to === l.id ? ' sel' : '')} onClick={() => setTo(l.id)}>
+                {l.name}<small>quedan {money(left(l))}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="move-step">
+          <div className="ms-label">3. ¿Cuánto?</div>
+          <input className="move-amount" type="number" inputMode="decimal" min="0" step="0.01" placeholder="$0" value={amt} onChange={e => setAmt(e.target.value)} />
+          {tooMuch && <div className="one-counter-hint" style={{ color: 'var(--danger)' }}>En {fromLine.name} solo quedan {money(max)}</div>}
+        </div>
+        <div style={{ padding: '0 16px 22px' }}>
+          <button className="btn-primary-modal" style={{ width: '100%', padding: 15, fontSize: 16 }} disabled={!ok || busy} onClick={save}>
+            {busy ? 'Moviendo…' : ok ? `Mover ${money(n)}` : 'Mover'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function BudgetBar({ line, extra = 0, compact = false }) {
   if (!line) return null;
   const spent = Number(line.spent || 0);
@@ -2652,9 +2782,15 @@ function BudgetBar({ line, extra = 0, compact = false }) {
     <div className={'budget-card' + (compact ? ' compact' : '') + (over ? ' over' : '')}>
       <div className="budget-top">
         <span className="budget-name">{line.name}</span>
-        <span className="budget-nums">
-          <strong>{money(spent)}</strong>{amount ? <> de {money(amount)}</> : null}
-        </span>
+        {!compact && amount ? (
+          <span className="budget-left">
+            {spent > amount ? <><small>te pasaste </small>{money(spent - amount)}</> : <><small>quedan </small>{money(amount - spent)}</>}
+          </span>
+        ) : (
+          <span className="budget-nums">
+            <strong>{money(spent)}</strong>{amount ? <> de {money(amount)}</> : null}
+          </span>
+        )}
       </div>
       {amount ? (
         <div className="budget-track">
@@ -2663,7 +2799,7 @@ function BudgetBar({ line, extra = 0, compact = false }) {
         </div>
       ) : null}
       <div className="budget-foot">
-        <span>{line.partida} · {period}</span>
+        <span>{!compact && amount ? <>gastado {money(spent)} de {money(amount)}{Number(line.moved || 0) !== 0 && <span className="budget-moved"> ({Number(line.moved) > 0 ? '+' : '−'}{money(Math.abs(Number(line.moved)))} movido)</span>} · </> : <>{line.partida} · </>}{period}</span>
         {extra > 0 && amount ? <span>lista ≈ {money(extra)} · {over ? 'te pasas' : 'quedan ' + money(amount - spent - extra)}</span> : null}
       </div>
     </div>
@@ -2945,7 +3081,7 @@ function ScanHaveModal({ scanned, householdId, pantryItems, list, onClose, onCre
             </div>
             <div className="have-actions">
               <button disabled={busy || !(pi.quantity_in_stock > 0)} onClick={() => consume('open_one')}>Abrí uno</button>
-              <button disabled={busy || !(pi.quantity_in_use > 0)} onClick={() => consume('finish_one')}>Se acabó</button>
+              <button disabled={busy || !(pi.quantity_in_use > 0)} onClick={() => consume('finish_one')}>Usé uno</button>
               <button disabled={busy || list.isOnList(pi.id)} onClick={addToList}>{list.isOnList(pi.id) ? '✓ En la lista' : '+ Lista'}</button>
             </div>
           </>
@@ -3011,10 +3147,12 @@ async function compressImage(file, maxSide = 2600, quality = 0.85) {
 }
 
 function TicketUpload({ householdId, compact = false, onToast }) {
-  const inputRef = useRef(null);
+  const camRef = useRef(null);      // cámara directa (1 foto por vez)
+  const galRef = useRef(null);      // galería (tickets viejos, varias fotos)
   const [partida, setPartida] = useState('');
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState([]);
+  const [session, setSession] = useState(null); // ticket en curso con la cámara: { group, n }
 
   const loadPending = useCallback(async () => {
     if (!householdId) return;
@@ -3026,18 +3164,16 @@ function TicketUpload({ householdId, compact = false, onToast }) {
   }, [householdId]);
   useEffect(() => { loadPending(); }, [loadPending]);
 
-  const onFiles = async (e) => {
-    const files = [...(e.target.files || [])];
-    e.target.value = '';
-    if (!files.length || !householdId) return;
-    setBusy(true);
-    const group = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+  const newGroup = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+
+  // Sube fotos bajo un mismo group_id (= un solo ticket). startN numera las fotos.
+  const upload = async (files, group, startN) => {
     const day = new Date().toISOString().slice(0, 10);
     let ok = 0;
     for (const f of files) {
       try {
         const blob = await compressImage(f);
-        const path = `${householdId}/${day}/${group}-${ok + 1}.jpg`;
+        const path = `${householdId}/${day}/${group}-${startN + ok + 1}.jpg`;
         const { error: upErr } = await sb.storage.from('tickets').upload(path, blob, { contentType: 'image/jpeg' });
         if (upErr) throw upErr;
         const { data: signed } = await sb.storage.from('tickets').createSignedUrl(path, 60 * 60 * 24 * 30);
@@ -3052,6 +3188,34 @@ function TicketUpload({ householdId, compact = false, onToast }) {
         alert('No pude subir una foto: ' + (err?.message || err));
       }
     }
+    return ok;
+  };
+
+  const onCamera = async (e) => {
+    const files = [...(e.target.files || [])];
+    e.target.value = '';
+    if (!files.length || !householdId) return;
+    const cur = session || { group: newGroup(), n: 0 };
+    setBusy(true);
+    const ok = await upload(files, cur.group, cur.n);
+    setBusy(false);
+    if (ok) setSession({ group: cur.group, n: cur.n + ok });
+    loadPending();
+  };
+
+  const finish = () => {
+    const n = session?.n || 0;
+    setSession(null);
+    setPartida('');
+    if (n && onToast) onToast(n === 1 ? '📸 Ticket guardado · dile a Claude "procesa los tickets"' : `📸 Ticket guardado (${n} fotos) · dile a Claude "procesa los tickets"`);
+  };
+
+  const onGallery = async (e) => {
+    const files = [...(e.target.files || [])];
+    e.target.value = '';
+    if (!files.length || !householdId) return;
+    setBusy(true);
+    const ok = await upload(files, newGroup(), 0);
     setBusy(false);
     setPartida('');
     if (ok && onToast) onToast(ok === 1 ? '📸 Ticket guardado · dile a Claude "procesa los tickets"' : `📸 ${ok} fotos guardadas como un solo ticket`);
@@ -3062,18 +3226,32 @@ function TicketUpload({ householdId, compact = false, onToast }) {
 
   return (
     <div className={'ticket-upload' + (compact ? ' compact' : '')}>
-      <button className="ticket-upload-btn" disabled={busy} onClick={() => inputRef.current && inputRef.current.click()}>
-        {busy ? 'Subiendo…' : '📸 Foto del ticket'}
-      </button>
-      {!compact && (
+      {!session ? (
+        <button className="ticket-upload-btn" disabled={busy} onClick={() => camRef.current && camRef.current.click()}>
+          {busy ? 'Subiendo…' : '📸 Foto del ticket'}
+        </button>
+      ) : (
+        <div className="ticket-session">
+          <div className="ts-text">{busy ? 'Subiendo…' : `✓ ${session.n === 1 ? 'Foto guardada' : session.n + ' fotos guardadas'}. ¿El ticket sigue?`}</div>
+          <div className="ts-actions">
+            <button className="ts-more" disabled={busy} onClick={() => camRef.current && camRef.current.click()}>📸 Otra foto</button>
+            <button className="ts-done" disabled={busy} onClick={finish}>Listo</button>
+          </div>
+        </div>
+      )}
+      {!compact && !session && (
         <input className="ticket-partida" value={partida} onChange={e => setPartida(e.target.value)}
           placeholder="Partida, si no es La Morada (ej. Hallacas)" />
       )}
-      <input ref={inputRef} type="file" accept="image/*" multiple style={{ display: 'none' }} onChange={onFiles} />
+      <input ref={camRef} type="file" accept="image/*" capture="environment" style={{ display: 'none' }} onChange={onCamera} />
+      <input ref={galRef} type="file" accept="image/*" multiple style={{ display: 'none' }} onChange={onGallery} />
+      {!session && (
+        <button className="ticket-gallery-link" disabled={busy} onClick={() => galRef.current && galRef.current.click()}>o elegir fotos de la galería</button>
+      )}
       <div className="ticket-upload-hint">
         {pendingTickets > 0
           ? `${pendingTickets} ${pendingTickets === 1 ? 'ticket esperando' : 'tickets esperando'} · dile a Claude "procesa los tickets"`
-          : (compact ? 'Guárdalo ahora y Claude lo carga después' : 'Si el ticket es largo, elige varias fotos a la vez: quedan juntas.')}
+          : (compact ? 'Guárdalo ahora y Claude lo carga después' : 'Si el ticket es largo, toma varias fotos: quedan juntas.')}
       </div>
     </div>
   );
@@ -3083,6 +3261,29 @@ function TicketUpload({ householdId, compact = false, onToast }) {
 function GastosTab({ householdId, budget, onReloadBudget, onToast }) {
   const [tickets, setTickets] = useState(null);
   const [open, setOpen] = useState(null);
+
+  const [moveOpen, setMoveOpen] = useState(false);
+  const [moves, setMoves] = useState([]);
+  // Total de la partida (sin categoría) arriba en grande; líneas de compra que se pueden mover = una sola categoría
+  const heroLines = budget.filter(b => b.category == null && b.amount != null);
+  const otherLines = budget.filter(b => !(b.category == null && b.amount != null));
+  const movable = budget.filter(b => b.category && !b.category.includes(',') && b.amount != null);
+  const nameOf = (id) => budget.find(b => b.id === id)?.name || '—';
+  const periodStart = movable[0]?.start_date || null;
+  const loadMoves = async () => {
+    if (!householdId || !periodStart) { setMoves([]); return; }
+    const { data } = await sb.from('budget_transfers').select('id, from_line_id, to_line_id, amount, created_at')
+      .eq('household_id', householdId).eq('period_start', String(periodStart).slice(0, 10)).order('created_at');
+    setMoves(data || []);
+  };
+  const refreshBudget = () => { onReloadBudget && onReloadBudget(); loadMoves(); };
+  const undoMove = async (id) => {
+    const { error } = await sb.from('budget_transfers').delete().eq('id', id);
+    if (error) { alert('No pude deshacer: ' + error.message); return; }
+    onToast && onToast('Movimiento deshecho');
+    refreshBudget();
+  };
+  useEffect(() => { loadMoves(); }, [householdId, periodStart]);
 
   useEffect(() => { onReloadBudget && onReloadBudget(); }, []);
 
@@ -3114,10 +3315,27 @@ function GastosTab({ householdId, budget, onReloadBudget, onToast }) {
     <>
       <TicketUpload householdId={householdId} onToast={onToast} />
       <div style={{ padding: '14px 16px 0' }}>
+        {heroLines.map(b => <BudgetHero key={b.id} line={b} />)}
         <CycleBar budget={budget} />
         {budget.length === 0 && <div className="empty">Sin partidas configuradas.</div>}
-        {budget.map(b => <BudgetBar key={b.id} line={b} />)}
+        {otherLines.map(b => <BudgetBar key={b.id} line={b} />)}
+        {movable.length >= 2 && <button className="move-btn" onClick={() => setMoveOpen(true)}>↔ Mover dinero entre líneas</button>}
+        {moves.length > 0 && (
+          <div className="move-log">
+            {moves.map(m => (
+              <div key={m.id} className="move-log-row">
+                <span>↔ {money(Number(m.amount))} de {nameOf(m.from_line_id)} a {nameOf(m.to_line_id)}</span>
+                <button onClick={() => undoMove(m.id)}>Deshacer</button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
+      {moveOpen && (
+        <MoveMoneyModal householdId={householdId} lines={movable}
+          onClose={() => setMoveOpen(false)}
+          onDone={(msg) => { setMoveOpen(false); onToast && onToast(msg); refreshBudget(); }} />
+      )}
 
       <div className="list-group">
         <div className="list-group-head"><span>🧾</span><span className="title">Tickets de los últimos 4 meses</span><span className="count">{tickets ? tickets.length : ''}</span></div>
@@ -4329,6 +4547,7 @@ function PantryTab({ householdId, pantry, list = null, externalPrefill = null, o
   const [activeCat, setActiveCat] = useState('all'); // 'all' o id de categoría
   const [scanPrefill, setScanPrefill] = useState(null); // producto pre-llenado del escáner
   const [pantryToast, setPantryToast] = useState(null); // mensaje breve "+1 en reserva: X"
+  const [q, setQ] = useState(''); // buscador de la despensa
 
   // Recargar cuando el escáner global registró un consumo
   useEffect(() => { if (reloadKey > 0) reloadPantry(); }, [reloadKey]);
@@ -4362,6 +4581,13 @@ function PantryTab({ householdId, pantry, list = null, externalPrefill = null, o
     const newState = in_use === 0 && in_stock === 0 ? 'out'
       : in_use > 0 && in_stock === 0 ? 'low' : 'have';
     setOpenItem(prev => prev && prev.id === id ? { ...prev, quantity_in_use: in_use, quantity_in_stock: in_stock, state: newState } : prev);
+
+    // Si llegó a cero, se anota solo en la lista (igual que cuando se gasta el último)
+    if (newState === 'out' && list && !list.isOnList(id)) {
+      const it = items.find(x => x.id === id);
+      if (it) list.add({ name: it.name, pantry_item_id: it.id, store_id: it.best_store_id || null, source: 'se_acabo' })
+        .then(r => { if (!r?.dup) showToast('🛒 ' + it.name + ' → a la lista'); });
+    }
   };
   const handleCategory = (id, cat) => {
     updateCategory(id, cat);
@@ -4376,21 +4602,20 @@ function PantryTab({ householdId, pantry, list = null, externalPrefill = null, o
     return PANTRY_CATEGORIES.filter(c => set.has(c.id));
   }, [items]);
 
-  // Filtrado por chip activa
-  const visible = activeCat === 'all' ? items : items.filter(i => i.category === activeCat);
+  // Filtrado por buscador (sin acentos ni mayúsculas) y por chip activa
+  const qNorm = normName(q);
+  const byCat = activeCat === 'all' ? items : items.filter(i => i.category === activeCat);
+  const visible = qNorm ? items.filter(i => normName(i.name).includes(qNorm)) : byCat;
   const lowItems  = visible.filter(p => p.state === 'low');
   const outItems  = visible.filter(p => p.state === 'out');
   const haveItems = visible.filter(p => p.state === 'have');
 
-  // Línea compacta: "1 abierto · 2 en reserva"
+  // Una sola cantidad, en palabras de la casa: "Tengo 3"
+  const totalOf = (item) => (item.quantity_in_use ?? 0) + (item.quantity_in_stock ?? 0);
   const compactLine = (item) => {
-    const u = item.quantity_in_use ?? 0;
-    const s = item.quantity_in_stock ?? 0;
-    return (
-      <div className="pantry-compact">
-        <span className="num">{u}</span> {u === 1 ? 'abierto' : 'abiertos'} · <span className="num">{s}</span> en reserva
-      </div>
-    );
+    const n = totalOf(item);
+    if (n <= 0) return null;
+    return <div className="pantry-have">Tengo <strong>{n}</strong></div>;
   };
 
   // "Abrí uno" / "Se acabó": cuando la reserva llega a 0 el backend lo pasa solo a la lista
@@ -4416,25 +4641,27 @@ function PantryTab({ householdId, pantry, list = null, externalPrefill = null, o
     const onList = list ? list.isOnList(item.id) : false;
     return (
       <div key={item.id} className={`pantry-row with-actions ${item.state}`} onClick={() => setOpenItem(item)}>
-        <button className="pantry-indicator-btn" onClick={e => cycleState(item.id, item.state, e)}>
-          <span className="dot"></span>
-        </button>
+        <span className="pantry-indicator-btn" aria-hidden="true"><span className="dot"></span></span>
         <div className="pantry-body">
           <span className="pantry-name">{item.name}</span>
           {compactLine(item)}
         </div>
         <div className="pantry-actions" onClick={e => e.stopPropagation()}>
-          {item.state === 'out' ? (
-            <button className="pa-btn list" disabled={onList} onClick={e => addToList(item, e)}>{onList ? '✓ En lista' : '+ Lista'}</button>
-          ) : (
-            <>
-              <button className="pa-btn open" disabled={!(item.quantity_in_stock > 0)} onClick={e => tap(item, 'open_one', e)}>Abrí uno</button>
-              <button className="pa-btn finish" disabled={!(item.quantity_in_use > 0)} onClick={e => tap(item, 'finish_one', e)}>Se acabó</button>
-            </>
+          {list && (
+            <button className={'pa-cart' + (onList ? ' on' : '')} disabled={onList} onClick={e => addToList(item, e)}>
+              {onList ? '✓ En la lista' : '🛒 Falta'}
+            </button>
           )}
         </div>
       </div>
     );
+  };
+
+  const addFreeToList = async () => {
+    if (!list || !q.trim()) return;
+    const r = await list.add({ name: q.trim(), source: 'manual' });
+    showToast(r?.dup ? 'Ya estaba en la lista' : '🛒 ' + q.trim() + ' → a la lista');
+    setQ('');
   };
 
   if (loading) return <div className="empty" style={{padding:'40px 22px'}}>Cargando despensa…</div>;
@@ -4445,10 +4672,25 @@ function PantryTab({ householdId, pantry, list = null, externalPrefill = null, o
         <div className="ph-card">
           <span className="emoji">📦</span>
           <div className="title">Tu despensa está vacía</div>
-          <div className="body">Agrega los productos que sueles tener en casa. Marca cuántas unidades tienes <strong>abiertas</strong> y cuántas <strong>en reserva</strong>.</div>
+          <div className="body">Agrega los productos que sueles tener en casa con el botón <strong>+</strong>.</div>
         </div>
       )}
-      {usedCats.length > 0 && (
+      {items.length > 0 && (
+        <div className="pantry-search">
+          <input value={q} onChange={e => setQ(e.target.value)} placeholder="🔍 Buscar… ej. aceite" enterKeyHint="search" />
+          {q && <button className="ps-clear" onClick={() => setQ('')} aria-label="Borrar búsqueda">✕</button>}
+        </div>
+      )}
+      {qNorm && visible.length === 0 && (
+        <div className="pantry-noresult">
+          <div className="pn-text">No tienes «{q.trim()}» en la despensa.</div>
+          <div className="pn-actions">
+            {list && <button className="pn-list" onClick={addFreeToList}>🛒 Anotarlo en la lista</button>}
+            <button className="pn-add" onClick={() => { setScanPrefill({ name: q.trim() }); setQ(''); }}>+ Agregarlo a la despensa</button>
+          </div>
+        </div>
+      )}
+      {!qNorm && usedCats.length > 0 && (
         <div className="pantry-chips">
           <button className={'pantry-chip' + (activeCat === 'all' ? ' active' : '')} onClick={() => setActiveCat('all')}>Todos</button>
           {usedCats.map(c => (
@@ -4476,14 +4718,14 @@ function PantryTab({ householdId, pantry, list = null, externalPrefill = null, o
           {haveItems.map(renderRow)}
         </div>
       )}
-      {visible.length === 0 && items.length > 0 && (
+      {!qNorm && visible.length === 0 && items.length > 0 && (
         <div className="empty" style={{padding:'40px 22px'}}>
           No hay productos en esta categoría.
         </div>
       )}
       {items.length > 0 && (
         <div style={{padding: '14px 22px 8px', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 12, color: 'var(--text-soft)', textAlign: 'center'}}>
-          «Abrí uno» saca una de la reserva · «Se acabó» la descuenta y, si no queda reserva, la pasa a la lista
+          Toca un producto para cambiar cuántos tienes · 🛒 lo anota en la lista
         </div>
       )}
       <div className="tagline">El orden es elegante</div>
@@ -4919,6 +5161,10 @@ function PantryItemModal({ item, onClose, onChangeState, onChangeQuantities, onC
   const [history, setHistory] = useState(null); // null = no cargado, [] = vacío
   const inUse = item.quantity_in_use ?? 0;
   const inStock = item.quantity_in_stock ?? 0;
+  // Un solo número para la casa: total = abiertos + reserva. Se guarda como 1 abierto + el resto en reserva,
+  // así el semáforo sale solo: 0 = se acabó, 1 = por acabarse, 2 o más = hay.
+  const total = inUse + inStock;
+  const setTotal = (n) => { n = Math.max(0, n | 0); onChangeQuantities(Math.min(n, 1), Math.max(0, n - 1)); };
   const category = item.category || null;
   const best = item.best_store;       // {id, name, initial, logo_class} o null (FK embed)
   const suggested = item.suggested_store;
@@ -4946,7 +5192,7 @@ function PantryItemModal({ item, onClose, onChangeState, onChangeQuantities, onC
       <div className="modal-sheet" onClick={e => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose}>✕</button>
         <div className="modal-handle"></div>
-        <div className="modal-head"><h2>Producto del pantry</h2><div className="sub">Cantidades, categoría y estado</div></div>
+        <div className="modal-head"><h2>Producto de la despensa</h2><div className="sub">Cuántos tienes y dónde conviene comprarlo</div></div>
         <div className="product-modal-hero">
           {!editingName ? (
             <div className="pname" onClick={() => onUpdateName && setEditingName(true)} style={onUpdateName ? {cursor:'pointer'} : {}} title={onUpdateName ? 'Toca para editar' : ''}>
@@ -5004,25 +5250,13 @@ function PantryItemModal({ item, onClose, onChangeState, onChangeQuantities, onC
         )}
 
         <div className="qty-stepper-block">
-          <div className="qsb-label">Cantidades</div>
-          <div className="qty-steppers">
-            <div className="qty-stepper">
-              <div className="qty-stepper-label">En uso</div>
-              <div className="qty-stepper-controls">
-                <button className="qty-stepper-btn" onClick={() => onChangeQuantities(Math.max(0, inUse - 1), inStock)} disabled={inUse === 0}>−</button>
-                <div className="qty-stepper-val">{inUse}</div>
-                <button className="qty-stepper-btn" onClick={() => onChangeQuantities(inUse + 1, inStock)}>+</button>
-              </div>
-            </div>
-            <div className="qty-stepper">
-              <div className="qty-stepper-label">En reserva</div>
-              <div className="qty-stepper-controls">
-                <button className="qty-stepper-btn" onClick={() => onChangeQuantities(inUse, Math.max(0, inStock - 1))} disabled={inStock === 0}>−</button>
-                <div className="qty-stepper-val">{inStock}</div>
-                <button className="qty-stepper-btn" onClick={() => onChangeQuantities(inUse, inStock + 1)}>+</button>
-              </div>
-            </div>
+          <div className="qsb-label">¿Cuántos tienes?</div>
+          <div className="one-counter">
+            <button onClick={() => setTotal(total - 1)} disabled={total === 0} aria-label="Uno menos">−</button>
+            <div className="oc-val">{total}</div>
+            <button onClick={() => setTotal(total + 1)} aria-label="Uno más">+</button>
           </div>
+          <div className="one-counter-hint">{total === 0 ? 'Se acabó · pasa a la lista' : total === 1 ? 'Queda uno · por acabarse' : 'Hay suficiente'}</div>
         </div>
         <div className="cat-selector-block">
           <div className="csb-label">Categoría</div>
